@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "credit": "烟花模拟器 · 原创预设示例，使用内置资源",
+  "scenes": [
+    {
+      "id": "river-dawn",
+      "name": "山水微澜",
+      "plate": "lijiang",
+      "surface": "river",
+      "wave": 0.28,
+      "moonU": 0.279,
+      "horizonUV": 0.205,
+      "bed": [
+        0.58,
+        0.83,
+        0.3,
+        0.68,
+        740
+      ]
+    }
+  ]
+}

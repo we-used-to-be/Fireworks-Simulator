@@ -1,0 +1,137 @@
+/* The scene catalog grows independently of the palette and show cards. */
+#scenery[open]{display:flex;flex-direction:column;overflow:hidden;max-height:min(66dvh,calc(100dvh - var(--card-bottom) - 10px))}
+#scenery{width:min(94vw,800px);max-width:94vw}
+#scenery>form{position:absolute;right:14px;top:10px;margin:0}
+#scenery h1{flex:none;padding-right:48px;line-height:36px;margin:0 0 10px}
+#destinations{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;flex:1 1 auto;min-height:0;grid-auto-rows:max-content;align-content:start;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#526982 transparent;padding:2px}
+#destinations button{position:relative;padding:0;display:block;border-radius:12px;overflow:hidden;width:100%;height:clamp(88px,14dvh,144px);font-size:14px;background:#15263b}
+#destinations img{display:block;width:100%;height:100%;object-fit:cover}
+#destinations span{position:absolute;inset:auto 0 0;text-align:left;color:#f3f7fd;line-height:1.4;padding:26px 12px 10px;background:linear-gradient(transparent,#040d1bf2);overflow-wrap:anywhere;text-shadow:0 1px 4px #020810}
+#destinations button:is(:hover,:focus-visible){outline:2px solid #c7e6fa;outline-offset:0}
+#destinations [aria-pressed=true]:not(:focus-visible){outline:2px solid var(--ember);outline-offset:0}
+#destinations [aria-pressed=true] span{color:var(--ember);font-weight:600}
+#destinations [aria-pressed=true]::after{content:'';position:absolute;top:8px;right:8px;width:20px;height:20px;border-radius:50%;background:var(--ember) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='m5 10 3.5 3.5L15 7' stroke='%23122238' fill='none' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E")}
+#destinations::-webkit-scrollbar{width:5px}
+#destinations::-webkit-scrollbar-track{background:transparent}
+#destinations::-webkit-scrollbar-thumb{background:#526982;border-radius:8px}
+@media(max-width:680px){
+  #scenery>form{right:8px;top:6px}
+  #destinations{gap:6px}
+  #destinations button{height:clamp(88px,13dvh,118px);font-size:12px}
+  #destinations span{text-align:center;padding:24px 3px 8px}
+  #destinations [data-id="fuji"] img{object-position:20% center}
+}
+@media(min-height:501px), (max-width:599px){
+  #destinations:has(>button:nth-child(5):last-child){grid-template-columns:repeat(6,minmax(0,1fr))}
+  #destinations:has(>button:nth-child(5):last-child) button{grid-column:span 2}
+  #destinations:has(>button:nth-child(5):last-child) button:nth-child(n+4){grid-column:span 3}
+}
+@media(max-height:500px){#destinations button{height:76px}}
+@media(min-width:600px) and (max-height:500px){
+  #destinations{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+  #destinations span{padding:18px 4px 6px;font-size:12px;text-align:center}
+}
+
+/* The settings scene card uses one current preview,
+   previous/next controls and the existing visual gallery behind its title. */
+#localSceneCard {position:relative;isolation:isolate;display:flex;align-items:center;gap:6px;min-height:96px;margin-bottom:12px;padding:12px;overflow:hidden;border-radius:15px;box-shadow:inset 0 0 0 1px #bfdef52b;background:#111d32}
+#localSceneCard>img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+#localSceneCard::before {content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#060c23bf,#10183217);pointer-events:none}
+#localSceneCard .localSceneName {flex:1;min-width:0}
+#localSceneCard small {padding-left:4px;color:#d1dcf7;line-height:1.4}
+#panel #places {display:flex;float:none;justify-content:flex-start;gap:4px;width:auto;max-width:100%;min-width:0;height:38px;padding:4px;background:transparent;border-radius:8px;color:#f0f5ff;font-size:16px;font-weight:600;letter-spacing:0;text-shadow:0 1px 4px #050719}
+#panel #places span {display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#scenePickerGroup {display:flex;align-items:center;gap:0;min-width:0}
+#panel #places svg {width:16px;height:16px;flex:none;transition:transform .18s ease}
+#panel #places[aria-expanded=true] svg {transform:rotate(180deg)}
+#panel .local-picker-menu button {float:none;height:auto;min-height:36px;font-size:14px}
+#panel .local-picker-menu {display:none}
+#panel .local-picker-menu:popover-open {display:block}
+#panel .local-picker-menu:not(:popover-open) {pointer-events:none}
+#panel #localSceneCard button:hover {background:#7e9ada50}
+#panel #localSceneCard>button {float:none;flex:none;width:36px;height:36px;border-radius:50%;background:#0a10286b;border:1px solid #e2ebff42;color:#f0f5ff}
+#panel #localSceneCard>button:disabled {opacity:.55;cursor:default}
+#localSceneCard[aria-busy=true]::after {content:'切换中';position:absolute;bottom:4px;left:15px;font-size:11px;color:#d1dcf7;pointer-events:none}
+
+/* Glass, header, field grid and inputs.  Local
+   mode has extra controls: group them in one vertically scrolling card
+   rather than hiding the useful first screen behind large margins. */
+#panel {
+  width:min(364px,calc(100vw - 36px));max-width:none;
+  left:auto;right:max(20px,env(safe-area-inset-right));transform:none;
+  max-height:min(540px,calc(100dvh - var(--card-bottom) - max(68px,env(safe-area-inset-top))));
+  padding:0;gap:0;border:1px solid #cbdaff33;border-top-color:#deebff4d;border-radius:20px;
+  background:var(--lake-panel);color:var(--lake-text);line-height:1.45;
+  backdrop-filter:blur(22px) saturate(135%);-webkit-backdrop-filter:blur(22px) saturate(135%);
+  box-shadow:0 14px 48px #01031252,0 2px 8px #03071730,inset 0 1px #ffffff09;
+  opacity:0;translate:0 8px;
+  transition:opacity .24s ease,translate .24s ease,display .24s allow-discrete,overlay .24s allow-discrete;
+}
+#panel[open] {opacity:1;translate:0 0;display:flex;flex-direction:column;overflow:hidden}
+@starting-style {#panel[open]{opacity:0;translate:0 8px}}
+#panel:not([open]) {pointer-events:none}
+#panel .local-panel-head {padding:12px 14px 10px 21px;flex:none}
+#panel .local-panel-head h1 {display:flex;align-items:center;gap:10px;font-size:17px;font-weight:700;letter-spacing:.06em;margin:0}
+#panel .local-panel-head h1 svg {width:22px;height:22px;flex:none;color:var(--ember)}
+#panel .local-panel-head button {display:grid;place-items:center;width:36px;height:36px;border-radius:50%;color:#c2cde2}
+#panel .local-panel-head button:hover {background:#dcebf21a;color:white}
+#panel .local-settings-fields {
+  color:#d5def4;margin:0 8px 12px 0;padding:0 10px 4px 18px;min-height:0;
+  overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#97a9b753 transparent
+}
+#panel .local-settings-grid {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,60%);align-items:center;gap:8px 12px}
+#panel label,#panel .musicRow {border:0;min-height:38px;line-height:1.45}
+#panel .local-setting-label {min-height:38px;align-items:center}
+:is(#panel,#flowers) .local-setting-field {position:relative;display:block;min-width:0}
+:is(#panel,#flowers) select.local-source-select {position:absolute;width:1px;height:1px;min-height:0;margin:0;padding:0;border:0;opacity:0;pointer-events:none;clip-path:inset(50%)}
+:is(#panel,#flowers) .local-setting-picker {float:none;display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:38px;height:auto;padding:8px 10px;border:1px solid var(--lake-line);border-radius:10px;background:#b0c7ff0c;color:var(--lake-text);font-size:14px;text-align:left}
+:is(#panel,#flowers) .local-setting-picker:hover,:is(#panel,#flowers) .local-setting-picker[aria-expanded=true] {background:#b0c7ff20}
+:is(#panel,#flowers) .local-setting-picker span {overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+:is(#panel,#flowers) .local-setting-picker svg {width:16px;height:16px;flex:none;stroke-width:2;transition:transform .18s ease}
+:is(#panel,#flowers) .local-setting-picker[aria-expanded=true] svg {transform:rotate(180deg)}
+#panel #resolution,#panel #musicState,#panel .musicRow {grid-column:1/-1}
+#panel #resolution {font-size:12px;color:#b2c7dc;margin-top:-5px}
+#panel .local-settings-section {border-top:1px solid var(--lake-line);margin-top:12px;padding-top:10px}
+#panel .local-volume {display:flex;align-items:center;gap:8px;min-width:0}
+#panel input[type=range] {min-width:0;width:100%;height:32px;margin:0;appearance:none;background:linear-gradient(90deg,#b6def5 var(--level,60%),#c7d9ff33 0) center/100% 4px no-repeat;border:0}
+#panel input[type=range]::-webkit-slider-thumb {appearance:none;width:14px;height:14px;border-radius:50%;background:#edf3ff;box-shadow:0 0 8px #97a4ff88}
+#panel input[type=range]::-moz-range-thumb {width:14px;height:14px;border:0;border-radius:50%;background:#edf3ff;box-shadow:0 0 8px #97a4ff88}
+#panel .local-volume output {min-width:38px;text-align:right;font-variant-numeric:tabular-nums;font-size:12px;color:#d5def4}
+#panel .musicRow {display:flex;gap:6px;justify-content:flex-end}
+#panel .musicRow span {margin-right:auto}
+#panel #musicState {font-size:12px;line-height:1.4;color:#b2c7dc;margin-top:-5px}
+#panel .local-switches {padding-block:6px}
+#panel .local-switches label {display:flex;align-items:center;justify-content:space-between;min-height:42px;cursor:pointer}
+#panel .local-switches input[type=checkbox] {flex:none;appearance:none;width:38px;height:22px;padding:3px;border:0;border-radius:14px;margin:0;background:#ffffff26;transition:background-color .2s}
+#panel .local-switches input[type=checkbox]::after {content:"";display:block;width:16px;height:16px;border-radius:50%;background:#eef3ff;transition:transform .2s}
+#panel .local-switches input[type=checkbox]:checked {background:#9bb2ff}
+#panel .local-switches input[type=checkbox]:checked::after {transform:translateX(16px);background:#142142}
+#panel #library .local-settings-grid {display:grid}
+#panel #runProgram {float:none;width:100%;height:36px;margin-top:8px;border-radius:10px;color:#e4eafa;background:#b0c7ff0c}
+#panel #loadPack {height:38px;border-color:var(--lake-line);color:#e4eafa}
+#panel #quickActions {margin:12px 0 0;gap:6px}
+#panel #quickActions button {height:36px;color:#d5def4;font-size:12px}
+#panel #quickActions button:hover,#panel #runProgram:hover,#panel #loadPack:hover {background:#b0c7ff20}
+#panel :focus-visible {outline:2px solid #b1dfff;outline-offset:-2px}
+@media(max-width:680px) {
+  #panel {width:min(364px,calc(100vw - 18px));left:50%;right:auto;transform:translateX(-50%)}
+  #panel .local-panel-head {padding:8px 10px 8px 15px}
+  #panel .local-settings-fields {margin-right:6px;padding-inline:12px 6px}
+  #localSceneCard {padding:9px}
+}
+@media(max-height:520px) {
+  #panel {max-height:calc(100dvh - var(--card-bottom) - max(18px,env(safe-area-inset-top)))}
+  #panel .local-panel-head {padding-block:3px}
+  #localSceneCard {min-height:76px;margin-bottom:8px}
+}
+@media(prefers-reduced-motion:reduce) {
+  #panel,#panel button,#panel input {transition:none!important}
+}
+
+#bar #settings[aria-expanded=true] {background:#aec1ff20;color:#c1d5ff}
+
+/* Scene list includes an explicit, visually separated gallery command. */
+#sceneMenu [aria-checked=true] {background:#afc3ff25;color:#e5edff}
+#sceneMenu [data-browse] {border-top:1px solid #cbdaff33;border-radius:0 0 10px 10px;color:#b9daf3;margin-top:4px;padding-top:11px}
+#sceneMenu [data-browse]:hover {background:#afc3ff25}
+#sceneMenu [data-browse]::after {content:' ›';float:right}

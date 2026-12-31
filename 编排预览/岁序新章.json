@@ -1,0 +1,416 @@
+{
+  "version": 1,
+  "name": "岁序新章",
+  "description": "暖金告别2026，银白迎接2027；两幕数字倒映水面，星冠金瀑点亮新年。",
+  "scene": "uyuni",
+  "cues": [
+    {
+      "kind": "fan",
+      "x": 0.145,
+      "y": 0.37,
+      "color": "#ff9426",
+      "power": 0.92,
+      "gap": 0
+    },
+    {
+      "kind": "fan",
+      "x": 0.323,
+      "y": 0.37,
+      "color": "#ff9426",
+      "power": 0.92,
+      "gap": 0
+    },
+    {
+      "kind": "fan",
+      "x": 0.5,
+      "y": 0.37,
+      "color": "#ff9426",
+      "power": 0.92,
+      "gap": 0
+    },
+    {
+      "kind": "fan",
+      "x": 0.677,
+      "y": 0.37,
+      "color": "#ff9426",
+      "power": 0.92,
+      "gap": 0
+    },
+    {
+      "kind": "fan",
+      "x": 0.855,
+      "y": 0.37,
+      "color": "#ff9426",
+      "power": 0.92,
+      "gap": 0
+    },
+    {
+      "kind": "peony",
+      "x": 0.5,
+      "y": 0.22,
+      "color": "#ff9426",
+      "power": 1.12,
+      "gap": 0
+    },
+    {
+      "kind": "chrysanthemum",
+      "x": 0.323,
+      "y": 0.258,
+      "color": "#b5dfff",
+      "power": 1.12,
+      "gap": 0.2
+    },
+    {
+      "kind": "chrysanthemum",
+      "x": 0.677,
+      "y": 0.258,
+      "color": "#b5dfff",
+      "power": 1.12,
+      "gap": 0
+    },
+    {
+      "kind": "chrysanthemum",
+      "x": 0.145,
+      "y": 0.37,
+      "color": "#ff9426",
+      "power": 1.12,
+      "gap": 0.2
+    },
+    {
+      "kind": "chrysanthemum",
+      "x": 0.855,
+      "y": 0.37,
+      "color": "#ff9426",
+      "power": 1.12,
+      "gap": 0
+    },
+    {
+      "kind": "ring",
+      "x": 0.215,
+      "y": 0.355,
+      "color": "#b5dfff",
+      "power": 1.05,
+      "gap": 3.7
+    },
+    {
+      "kind": "ring",
+      "x": 0.5,
+      "y": 0.28,
+      "color": "#b5dfff",
+      "power": 1.05,
+      "gap": 0
+    },
+    {
+      "kind": "ring",
+      "x": 0.785,
+      "y": 0.355,
+      "color": "#b5dfff",
+      "power": 1.05,
+      "gap": 0
+    },
+    {
+      "kind": "waterburst",
+      "x": 0.145,
+      "y": 0.39,
+      "color": "#ff9426",
+      "power": 0.92,
+      "gap": 5.97
+    },
+    {
+      "kind": "waterburst",
+      "x": 0.323,
+      "y": 0.39,
+      "color": "#ff9426",
+      "power": 0.92,
+      "gap": 0
+    },
+    {
+      "kind": "waterburst",
+      "x": 0.5,
+      "y": 0.39,
+      "color": "#ff9426",
+      "power": 0.92,
+      "gap": 0
+    },
+    {
+      "kind": "waterburst",
+      "x": 0.677,
+      "y": 0.39,
+      "color": "#ff9426",
+      "power": 0.92,
+      "gap": 0
+    },
+    {
+      "kind": "waterburst",
+      "x": 0.855,
+      "y": 0.39,
+      "color": "#ff9426",
+      "power": 0.92,
+      "gap": 0
+    },
+    {
+      "kind": "digit2",
+      "x": 0.23,
+      "y": 0.27,
+      "color": "#ffbe62",
+      "gap": 3.93
+    },
+    {
+      "kind": "digit0",
+      "x": 0.41,
+      "y": 0.27,
+      "color": "#ffbe62",
+      "gap": 0
+    },
+    {
+      "kind": "digit2",
+      "x": 0.59,
+      "y": 0.27,
+      "color": "#ffbe62",
+      "gap": 0
+    },
+    {
+      "kind": "digit6",
+      "x": 0.77,
+      "y": 0.27,
+      "color": "#ffbe62",
+      "gap": 0
+    },
+    {
+      "kind": "fan",
+      "x": 0.215,
+      "y": 0.39,
+      "color": "#b5dfff",
+      "power": 0.85,
+      "gap": 11.37
+    },
+    {
+      "kind": "fan",
+      "x": 0.5,
+      "y": 0.39,
+      "color": "#b5dfff",
+      "power": 0.85,
+      "gap": 0
+    },
+    {
+      "kind": "fan",
+      "x": 0.785,
+      "y": 0.39,
+      "color": "#b5dfff",
+      "power": 0.85,
+      "gap": 0
+    },
+    {
+      "kind": "digit2",
+      "x": 0.23,
+      "y": 0.27,
+      "color": "#d8edff",
+      "gap": 3.63
+    },
+    {
+      "kind": "digit0",
+      "x": 0.41,
+      "y": 0.27,
+      "color": "#d8edff",
+      "gap": 0
+    },
+    {
+      "kind": "digit2",
+      "x": 0.59,
+      "y": 0.27,
+      "color": "#d8edff",
+      "gap": 0
+    },
+    {
+      "kind": "digit7",
+      "x": 0.77,
+      "y": 0.27,
+      "color": "#d8edff",
+      "gap": 0
+    },
+    {
+      "kind": "peony",
+      "x": 0.5,
+      "y": 0.26,
+      "color": "#b5dfff",
+      "power": 1.08,
+      "gap": 9
+    },
+    {
+      "kind": "peony",
+      "x": 0.323,
+      "y": 0.29,
+      "color": "#20e9b2",
+      "power": 1.08,
+      "gap": 0.18
+    },
+    {
+      "kind": "peony",
+      "x": 0.677,
+      "y": 0.29,
+      "color": "#20e9b2",
+      "power": 1.08,
+      "gap": 0
+    },
+    {
+      "kind": "peony",
+      "x": 0.145,
+      "y": 0.38,
+      "color": "#b5dfff",
+      "power": 1.08,
+      "gap": 0.18
+    },
+    {
+      "kind": "peony",
+      "x": 0.855,
+      "y": 0.38,
+      "color": "#b5dfff",
+      "power": 1.08,
+      "gap": 0
+    },
+    {
+      "kind": "heart",
+      "x": 0.215,
+      "y": 0.315,
+      "color": "#ff285d",
+      "power": 1.08,
+      "gap": 2.64
+    },
+    {
+      "kind": "heart",
+      "x": 0.5,
+      "y": 0.27,
+      "color": "#ff285d",
+      "power": 1.08,
+      "gap": 0
+    },
+    {
+      "kind": "heart",
+      "x": 0.785,
+      "y": 0.315,
+      "color": "#ff285d",
+      "power": 1.08,
+      "gap": 0
+    },
+    {
+      "kind": "ring",
+      "x": 0.145,
+      "y": 0.255,
+      "color": "#369dff",
+      "power": 0.96,
+      "gap": 3.5
+    },
+    {
+      "kind": "ring",
+      "x": 0.323,
+      "y": 0.326,
+      "color": "#962eff",
+      "power": 0.96,
+      "gap": 0
+    },
+    {
+      "kind": "ring",
+      "x": 0.5,
+      "y": 0.35,
+      "color": "#b5dfff",
+      "power": 0.96,
+      "gap": 0
+    },
+    {
+      "kind": "ring",
+      "x": 0.677,
+      "y": 0.326,
+      "color": "#369dff",
+      "power": 0.96,
+      "gap": 0
+    },
+    {
+      "kind": "ring",
+      "x": 0.855,
+      "y": 0.255,
+      "color": "#962eff",
+      "power": 0.96,
+      "gap": 0
+    },
+    {
+      "kind": "chrysanthemum",
+      "x": 0.145,
+      "y": 0.305,
+      "color": "#ff9426",
+      "power": 1.2,
+      "gap": 2.5
+    },
+    {
+      "kind": "mille",
+      "x": 0.323,
+      "y": 0.23,
+      "color": "#b5dfff",
+      "power": 1.2,
+      "gap": 0
+    },
+    {
+      "kind": "brocade",
+      "x": 0.5,
+      "y": 0.205,
+      "color": "#ff9426",
+      "power": 1.2,
+      "gap": 0
+    },
+    {
+      "kind": "mille",
+      "x": 0.677,
+      "y": 0.23,
+      "color": "#b5dfff",
+      "power": 1.2,
+      "gap": 0
+    },
+    {
+      "kind": "chrysanthemum",
+      "x": 0.855,
+      "y": 0.305,
+      "color": "#ff9426",
+      "power": 1.2,
+      "gap": 0
+    },
+    {
+      "kind": "waterburst",
+      "x": 0.145,
+      "y": 0.4,
+      "color": "#ff9426",
+      "power": 0.9,
+      "gap": 3.07
+    },
+    {
+      "kind": "fan",
+      "x": 0.323,
+      "y": 0.4,
+      "color": "#ff9426",
+      "power": 0.9,
+      "gap": 0
+    },
+    {
+      "kind": "waterburst",
+      "x": 0.5,
+      "y": 0.4,
+      "color": "#ff9426",
+      "power": 0.9,
+      "gap": 0
+    },
+    {
+      "kind": "fan",
+      "x": 0.677,
+      "y": 0.4,
+      "color": "#ff9426",
+      "power": 0.9,
+      "gap": 0
+    },
+    {
+      "kind": "waterburst",
+      "x": 0.855,
+      "y": 0.4,
+      "color": "#ff9426",
+      "power": 0.9,
+      "gap": 0
+    }
+  ]
+}

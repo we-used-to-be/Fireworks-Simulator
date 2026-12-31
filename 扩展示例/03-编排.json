@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "credit": "烟花模拟器 · 原创预设示例，使用内置资源",
+  "scores": [
+    {
+      "id": "after-rain",
+      "name": "雨后初晴",
+      "scene": "fuji",
+      "cues": [
+        {
+          "kind": "ring",
+          "x": 0.71,
+          "y": 0.3,
+          "gap": 1
+        },
+        {
+          "kind": "peony",
+          "x": 0.48,
+          "y": 0.36,
+          "gap": 3.5
+        },
+        {
+          "kind": "willow",
+          "x": 0.68,
+          "y": 0.24,
+          "gap": 2.5
+        }
+      ]
+    }
+  ]
+}

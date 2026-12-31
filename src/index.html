@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#060e1b">
+<title>烟花模拟器</title>
+<meta name="application-name" content="Fireworks Simulator">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#060e1b;color:#e2eaf3;font:14px system-ui,"Microsoft YaHei",sans-serif;overflow:hidden}
+canvas{display:block;width:100vw;height:100dvh;touch-action:manipulation}
+body.quiet,body.quiet canvas{cursor:none}
+button,input{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button{width:42px;height:42px;border:0;background:none;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:background .2s}
+button:hover{background:#e2efff19}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:1px solid #cce6ff}
+svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#bar{position:fixed;bottom:max(5.6vh,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);transition:opacity .7s;display:flex;align-items:center;gap:2px;padding:4px 8px;background:#061224a6;backdrop-filter:blur(14px);border:1px solid #c1d9ff2b;border-radius:30px;box-shadow:0 3px 28px #0108143b;white-space:nowrap}
+.quiet #bar{opacity:0;pointer-events:none}
+#sound{width:auto;border-radius:22px;gap:9px;padding:0 12px;letter-spacing:.09em;font-size:13px}
+#vol{width:74px;height:3px;accent-color:#daebfc;margin:0 9px 0 0}
+.sep{width:1px;height:17px;background:#c4d3e638;margin:0 5px}
+[hidden]{display:none!important}
+#status{position:absolute;top:48%;width:100%;text-align:center;letter-spacing:.17em}
+dialog{background:#0a1829ed;color:#d9e6f6;border:1px solid #c1d9ff38;border-radius:20px;max-width:min(92vw,520px);padding:24px 28px;line-height:1.9;font-size:14px}
+dialog h1{font:normal 23px serif;letter-spacing:.2em;margin:8px 0 22px}
+dialog button{float:right;font-size:24px}
+dialog::backdrop{background:#0004}
+a{color:#bdd9f1;text-underline-offset:3px}
+small{display:block;font-size:12px;color:#a2b5cc}
+@media(max-width:390px){#vol{width:46px}#bar{gap:0;padding:3px}.sep{margin:0 1px}}
+@media(prefers-reduced-motion:reduce){#bar{transition:none}}
+</style>
+<canvas aria-label="烟花模拟器，点击天空燃放烟花"></canvas>
+<div id="dedication" hidden><div><strong></strong><span></span></div><p></p></div>
+<div id="status" role="status">夜色渐深</div>
+<div id="aim" hidden></div>
+<div id="message" role="status" hidden></div>
+<div id="markers"></div>
+<section id="composer" hidden aria-label="烟花秀编辑">
+  <header>
+    <div class="scoreName">
+      <strong id="draftTitle">烟花秀</strong>
+      <select id="workspaces" aria-label="切换烟花秀" hidden><option>我的草稿</option></select>
+      <span id="saved"></span>
+    </div>
+    <div id="scoreTools">
+      <button id="showPresets">返回烟花秀</button>
+      <button id="undo" title="撤销 · Ctrl+Z" aria-label="撤销">↶</button>
+      <button id="redo" title="重做 · Ctrl+Shift+Z" aria-label="重做">↷</button>
+      <button id="timelineMode" aria-pressed="false">时间轴</button>
+      <button id="exportJson" title="导出 JSON">导出 JSON</button>
+    </div>
+    <button id="closeEdit" title="收起 · Esc" aria-label="收起烟花秀编辑"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
+  </header>
+  <section id="studio" aria-label="多轨编排" hidden>
+    <div class="timelineBar">
+      <input id="draftName" aria-label="草稿名称" maxlength="20" placeholder="草稿名称">
+      <button id="saveCopy" title="另存为独立本机草稿">另存</button>
+      <button id="addToStudio" title="在末尾添加一枚">＋ 添加</button>
+      <span class="stretch"></span>
+      <label>缩放<input type="range" id="zoom" min="0" max="100" value="38"></label>
+      <button id="previewToggle" aria-pressed="true">预览</button>
+    </div>
+    <div id="trackWrap">
+      <div id="trackLabels" aria-hidden="true"><span>绽放</span><span>高空</span><span>中空</span><span>贴水</span><span>节拍</span></div>
+      <div id="trackScroll" tabindex="0" aria-label="时间轴，左右滚动查看各段">
+        <div id="trackSpace"><canvas id="tracks" aria-label="按绽放时刻排列，拖动标尺预览，框选花阵后可拖移"></canvas></div>
+      </div>
+    </div>
+    <div class="timelineBar">
+      <output id="previewTime">0:00.00</output>
+      <input id="previewSeek" type="range" min="0" max="60" step=".01" value="0" aria-label="编排预览时间">
+      <button id="pickGroup">选同拍</button>
+      <button id="mirrorGroup">镜像</button>
+      <button id="copyGroup">复制</button>
+      <button id="styleGroup">样式</button>
+      <button id="shiftBack" title="提前 0.1 秒">−0.1s</button>
+      <button id="shiftNext" title="延后 0.1 秒">+0.1s</button>
+    </div>
+    <div class="timelineBar" id="studioTools">
+      <button id="saveGroup">存为花阵</button>
+      <select id="templates" aria-label="花阵模板"></select>
+      <button id="insertGroup" title="让花阵首朵尽量在当前时刻绽放">插入</button>
+      <button id="removeGroup" title="删除所选花阵模板" aria-label="删除花阵模板">×</button>
+      <span class="stretch"></span>
+      <button id="beatMusic">选择配乐</button>
+      <button id="snapBeat" disabled>对齐节拍</button>
+      <button id="makeBeatShow" disabled title="按节拍创建新草稿">随拍编排</button>
+    </div>
+    <div id="studioNote" role="status"></div>
+  </section>
+  <div id="sequence">
+    <div id="steps" aria-label="发射顺序"></div>
+    <button id="addStep" class="word" title="在末尾添加一枚，也可点天空"><b>＋ 添加</b><span id="nextGap"></span></button>
+  </div>
+  <div id="options">
+    <label>花型<select id="stepKind" aria-label="本枚花型"></select></label>
+    <label><span id="waitLabel">间隔</span><select id="gap" aria-label="发射间隔"></select></label>
+    <button id="together" class="word" aria-pressed="false" title="与上一枚同时触发">齐放</button>
+    <div id="stepActions">
+    <div class="pair">
+      <button id="earlier" title="与前一枚交换" aria-label="向前移"><svg viewBox="0 0 24 24"><path d="M20 12H4m6-6-6 6 6 6"/></svg></button>
+      <button id="later" title="与后一枚交换" aria-label="向后移"><svg viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+    </div>
+    <button id="removeStep" title="移除这一枚" aria-label="移除这一枚"><svg viewBox="0 0 24 24"><path d="M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></svg></button>
+    </div>
+    <button id="playScore" class="word"><svg viewBox="0 0 24 24"><path d="M7 5l11 7-11 7Z" fill="currentColor"/></svg>循环播放</button>
+  </div>
+  <div id="editTip" aria-live="polite"></div>
+</section>
+<dialog id="styleDialog" aria-label="所选花阵样式">
+  <form method="dialog">
+    <strong id="styleCount"></strong>
+    <label>规模<select id="groupPower"></select></label>
+    <label>拖尾<select id="groupTrail"></select></label>
+    <label>配色<select id="groupDye"></select></label>
+    <button class="word" value="confirm">应用</button>
+    <button class="word" value="cancel">取消</button>
+  </form>
+</dialog>
+<dialog id="templateDialog" aria-label="保存花阵">
+  <form method="dialog">
+    <label>花阵名称<input id="templateName" maxlength="20" required></label>
+    <button class="word" value="confirm">保存</button>
+    <button class="word" formnovalidate value="cancel">取消</button>
+  </form>
+</dialog>
+<dialog id="scoreHub" aria-label="烟花秀">
+  <header id="hubTabs">
+    <strong id="hubTitle">烟花秀</strong>
+    <select id="collection" aria-label="浏览烟花秀">
+      <option value="all">全部</option><option value="liked">收藏</option><option value="queue">播放列表</option>
+    </select>
+    <button id="showsTab" hidden>返回烟花秀</button>
+    <button type="button" id="addScore" class="hubIcon" aria-label="添加烟花秀" aria-expanded="false" title="添加烟花秀">＋</button>
+    <button type="button" id="closeHub" class="hubIcon" aria-label="关闭窗口">×</button>
+    <div id="addMenu" hidden>
+      <button id="newScore">新建自定义烟花秀</button>
+      <button id="jsonTab">导入 JSON / AI 烟花秀</button>
+    </div>
+  </header>
+  <section id="showCards" role="region" aria-label="烟花秀列表" tabindex="0"></section>
+  <p id="emptyShows" hidden></p>
+  <section id="jsonView" hidden>
+    <div class="scoreImportGroup">
+      <div class="scoreLine">
+        <label>目标时长 <select id="promptLength"><option value="60">1 分钟</option><option value="180">3 分钟</option><option value="300">5 分钟</option></select></label>
+        <button class="word" id="copyPrompt">一键复制 AI 提示词</button>
+      </div>
+      <small id="copyState" role="status"></small>
+      <textarea id="manualPrompt" readonly hidden aria-label="手动复制提示词"></textarea>
+    </div>
+    <div class="scoreImportGroup">
+      <div class="scoreLine">
+        <label for="scoreText">粘贴烟花秀 JSON</label>
+        <input id="scoreFile" type="file" accept=".json,application/json" hidden>
+        <button class="word" id="chooseScore">选择文件</button>
+      </div>
+      <textarea id="scoreText" spellcheck="false" aria-describedby="scoreCheck" placeholder="在此粘贴 AI 生成的烟花秀 JSON，或选择 .json 文件"></textarea>
+      <small id="scoreCheck" role="status"></small>
+    </div>
+    <div id="jsonActions"><button id="loadScore" class="word" disabled>添加到烟花秀</button></div>
+  </section>
+  <footer id="hubFooter">
+    <select id="playOrder" aria-label="播放方式" title="按当前列表连播">
+      <option value="loop">单场循环</option><option value="sequence">顺序连播</option><option value="random">随机连播</option>
+    </select>
+    <small id="workspaceNote" aria-live="polite">选择烟花秀后应用</small>
+    <button id="applyShow" type="button" class="word" title="应用后停在开头" disabled>应用</button>
+  </footer>
+</dialog>
+<nav id="bar" aria-label="观赏控制" hidden>
+<div id="transport" hidden>
+  <select id="chapters" hidden aria-label="跳转章节"></select>
+  <span id="elapsed">0:00</span>
+  <input id="seek" type="range" min="0" max="60" step="0.01" value="0" aria-label="烟花秀播放进度">
+  <span id="total"></span>
+  <button id="skip" hidden aria-label="下一场" title="下一场"><svg viewBox="0 0 24 24"><path d="M5 5l11 7-11 7zM19 5v14"/></svg></button>
+</div>
+<div id="soundGroup"><button id="sound" aria-pressed="false" aria-label="开启声音" title="开启声音 · M"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path id="soundIcon" d="M16 9l6 6m0-6-6 6"/></svg><span id="soundText">静音</span></button>
+<div id="volumeFloat"><div id="volumeSurface"><output id="volumeQuickValue" for="vol">72%</output><input type="range" aria-label="总音量" aria-orientation="vertical" min="0" max="100" value="72" id="vol"></div></div></div>
+<div class="sep primarySep"></div>
+<button id="mode" class="word" title="切换自动观赏或自由燃放 · A">自动</button>
+<select id="kind" hidden tabindex="-1" aria-hidden="true"></select>
+<button id="kindPicker" type="button" aria-label="燃放花型" aria-haspopup="listbox" aria-expanded="false" aria-controls="kindMenu"><span></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button>
+<button id="palette" class="word" title="花型图鉴与组合 · Q" aria-haspopup="dialog" aria-controls="flowers"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v5m0 10v5M2 12h5m10 0h5M5 5l3.5 3.5m7 7L19 19M5 19l3.5-3.5m7-7L19 5"/><circle cx="12" cy="12" r="2"/></svg>花谱</button>
+<button id="launch" class="word" title="按当前队形燃放 · Enter"><svg viewBox="0 0 24 24"><path d="M12 2v5m0 10v5M2 12h5m10 0h5M5 5l3.5 3.5m7 7L19 19M5 19l3.5-3.5m7-7L19 5"/><circle cx="12" cy="12" r="1"/></svg>燃放 <span id="capacity"></span></button>
+<button id="record" class="word" aria-pressed="false" title="录制手动燃放 · V">录制</button>
+<button id="edit" class="word" title="烟花秀 · E"><svg viewBox="0 0 24 24"><path d="M4 5v14M10 5h10M10 12h6M10 19h9"/><circle cx="4" cy="5" r="1.4"/><circle cx="4" cy="12" r="1.4"/><circle cx="4" cy="19" r="1.4"/></svg>烟花秀</button>
+<div class="sep utilitySep"></div>
+<button id="pause" aria-label="暂停" title="暂停 · 空格"><svg viewBox="0 0 24 24"><path id="pauseIcon" d="M8 5v14M16 5v14" stroke-width="2.7"/></svg></button>
+<button id="again" aria-label="重播" title="重播 · R"><svg viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2 7M4 4v7h7"/></svg></button>
+<button id="full" aria-label="全屏" title="全屏 · F"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></button>
+<button id="share" aria-label="保存与分享" title="保存与分享 · D"><svg viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M4 13v6a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6"/></svg></button>
+<button id="settings" aria-expanded="false" aria-controls="panel" aria-label="观赏设置" title="观赏设置"><svg viewBox="0 0 24 24"><path d="M3 7h4m5 0h9M3 17h9m5 0h4"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="14.5" cy="17" r="2.5"/></svg></button>
+<button id="info" aria-label="关于与操作" title="关于与操作"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.4"/></svg></button>
+</nav>
+<div id="kindMenu" popover role="listbox" aria-label="燃放花型"></div>
+<dialog id="flowers" aria-label="花谱">
+<header id="paletteHeader"><h1>花谱</h1><form method="dialog"><button aria-label="关闭花谱"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></form></header>
+<div id="paletteScroll">
+<div id="swatches"></div>
+<div id="styles">
+<div class="palette-setting"><span id="patternLabel">队形</span><div class="local-setting-field"><select class="local-source-select" tabindex="-1" aria-hidden="true" id="pattern"><option value="single">单枚</option><option value="pair">对称双发</option><option value="fan">扇形齐放</option><option value="stairs">阶梯连发</option><option value="wave">波浪连发</option></select><button type="button" id="patternPicker" class="local-setting-picker" aria-labelledby="patternLabel patternText" aria-haspopup="listbox" aria-expanded="false" aria-controls="patternMenu"><span id="patternText"></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button><div id="patternMenu" class="local-picker-menu" popover role="listbox" aria-labelledby="patternLabel"></div></div></div>
+<div class="palette-setting"><span id="powerLabel">规模</span><div class="local-setting-field"><select class="local-source-select" tabindex="-1" aria-hidden="true" id="power"><option value=".7">小巧</option><option value="1" selected>标准</option><option value="1.3">盛大</option></select><button type="button" id="powerPicker" class="local-setting-picker" aria-labelledby="powerLabel powerText" aria-haspopup="listbox" aria-expanded="false" aria-controls="powerMenu"><span id="powerText"></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button><div id="powerMenu" class="local-picker-menu" popover role="listbox" aria-labelledby="powerLabel"></div></div></div>
+<div class="palette-setting"><span id="trailLabel">拖尾</span><div class="local-setting-field"><select class="local-source-select" tabindex="-1" aria-hidden="true" id="trail"><option value=".55">短</option><option value="1" selected>自然</option><option value="1.5">长</option></select><button type="button" id="trailPicker" class="local-setting-picker" aria-labelledby="trailLabel trailText" aria-haspopup="listbox" aria-expanded="false" aria-controls="trailMenu"><span id="trailText"></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button><div id="trailMenu" class="local-picker-menu" popover role="listbox" aria-labelledby="trailLabel"></div></div></div>
+<div class="palette-setting"><span id="dyeLabel">配色</span><div class="local-setting-field"><select class="local-source-select" tabindex="-1" aria-hidden="true" id="dye"><option value="">随花型</option><option value="#ffa326">鎏金</option><option value="#ff285c">玫红</option><option value="#27ffab">翡翠</option><option value="#55acff">冰蓝</option><option value="#b863ff">紫藤</option><option value="#e7f6ff">银白</option></select><button type="button" id="dyePicker" class="local-setting-picker" aria-labelledby="dyeLabel dyeText" aria-haspopup="listbox" aria-expanded="false" aria-controls="dyeMenu"><span id="dyeText"></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button><div id="dyeMenu" class="local-picker-menu" popover role="listbox" aria-labelledby="dyeLabel"></div></div></div>
+</div>
+<small>选中即生效。长按天空蓄力，拖动或按数字键可单发。</small>
+</div>
+<footer id="paletteFooter"><output id="chosenShell" aria-label="已选花型"></output><button class="word" id="tryShell" title="在湖心试放所选花型">试放一枚</button><button class="word" id="done">选好了</button></footer>
+</dialog>
+<dialog id="scenery" aria-label="选择场景">
+<form method="dialog"><button aria-label="关闭场景"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></form>
+<h1>选择场景</h1><div id="destinations"></div>
+</dialog>
+<dialog id="panel" class="scroll-dialog" aria-label="观赏设置">
+<header class="local-panel-head"><h1><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4m5 0h9M3 17h9m5 0h4"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="14.5" cy="17" r="2.5"/></svg>观赏设置</h1><form method="dialog"><button aria-label="关闭设置"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></form></header>
+<div class="dialog-body local-settings-fields" tabindex="0" role="region" aria-label="设置选项">
+<div id="localSceneCard">
+  <img id="scenePreview" alt="" decoding="async" loading="lazy">
+  <div class="localSceneName"><small>湖岸</small><div id="scenePickerGroup"><button id="places" type="button" class="word" aria-label="场景快速选择" aria-haspopup="menu" aria-expanded="false" aria-controls="sceneMenu" title="选择场景"><span>冷蓝苇岸</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button><div id="sceneMenu" class="local-picker-menu" popover role="menu" aria-label="场景快速选择"></div></div></div>
+  <button id="scenePrev" type="button" aria-label="上一处湖景"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+  <button id="sceneNext" type="button" aria-label="下一处湖景"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+</div>
+<section class="local-settings-grid" aria-label="观赏">
+<span class="local-setting-label" id="tempoLabel">自动节奏</span><div class="local-setting-field"><select class="local-source-select" tabindex="-1" aria-hidden="true" id="tempo"><option value="calm">舒缓</option><option value="quiet">安静</option><option value="classic">经典 · 单花</option></select><button type="button" id="tempoPicker" class="local-setting-picker" aria-labelledby="tempoLabel tempoText" aria-haspopup="listbox" aria-expanded="false" aria-controls="tempoMenu"><span id="tempoText"></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button><div id="tempoMenu" class="local-picker-menu" popover role="listbox" aria-labelledby="tempoLabel"></div></div>
+<span class="local-setting-label" id="qualityLabel">画质</span><div class="local-setting-field"><select class="local-source-select" tabindex="-1" aria-hidden="true" id="quality" aria-describedby="resolution"><option value="auto">自动调节</option><option value="ultra">极清 · 2×</option><option value="high">高清 · 1.5×</option><option value="fine">精细</option><option value="light">轻量</option><option value="eco">省电 · 30 帧</option></select><button type="button" id="qualityPicker" class="local-setting-picker" aria-labelledby="qualityLabel qualityText" aria-describedby="resolution" aria-haspopup="listbox" aria-expanded="false" aria-controls="qualityMenu"><span id="qualityText"></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button><div id="qualityMenu" class="local-picker-menu" popover role="listbox" aria-labelledby="qualityLabel"></div></div>
+<small id="resolution"></small>
+</section>
+<section class="local-settings-grid local-settings-section" aria-label="声音">
+<label for="master">总音量</label><div class="local-volume"><input type="range" id="master" value="72"><output id="masterValue" for="master">72%</output></div>
+<label for="effects">烟花音量</label><div class="local-volume"><input type="range" id="effects" value="100"><output id="effectsValue" for="effects">100%</output></div>
+<label for="beds">环境音量</label><div class="local-volume"><input type="range" id="beds" value="100"><output id="bedsValue" for="beds">100%</output></div>
+<div class="musicRow"><span>本地配乐</span><button id="pickMusic" class="word" type="button">选择音频</button><button id="noMusic" class="word" type="button" hidden>移除</button></div>
+<input id="musicFile" type="file" accept="audio/*" hidden>
+<small id="musicState" role="status">默认仅自然声 · 选择后仅本次循环播放</small>
+<label for="musicLevel">配乐音量</label><div class="local-volume"><input type="range" id="musicLevel" value="25"><output id="musicLevelValue" for="musicLevel">25%</output></div>
+</section>
+<section class="local-settings-section local-switches" aria-label="画面与听感">
+<label>柔和听感<input type="checkbox" role="switch" id="soft"></label>
+<label>减弱闪光<input type="checkbox" role="switch" id="dim"></label>
+<label>减少动态效果<input type="checkbox" role="switch" id="reduced"></label>
+<label>湖岸动态<input type="checkbox" role="switch" id="living" checked></label>
+<label>静止水面<input type="checkbox" role="switch" id="still"></label>
+<div class="local-settings-grid"><label for="wind">风力</label><div class="local-volume"><input type="range" id="wind" value="100" min="0" max="160"><output id="windValue" for="wind">100%</output></div></div>
+</section>
+<!-- Retain the unexposed module/library implementation for compatibility. -->
+<section id="library" hidden class="local-settings-section" aria-label="预设烟花秀">
+<div class="local-settings-grid"><span class="local-setting-label" id="programsLabel">预设烟花秀</span><div class="local-setting-field"><select class="local-source-select" tabindex="-1" aria-hidden="true" id="programs"></select><button type="button" id="programsPicker" class="local-setting-picker" aria-labelledby="programsLabel programsText" aria-haspopup="listbox" aria-expanded="false" aria-controls="programsMenu"><span id="programsText"></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button><div id="programsMenu" class="local-picker-menu" popover role="listbox" aria-labelledby="programsLabel"></div></div></div>
+<button type="button" class="word" id="runProgram">播放烟花秀</button>
+<small id="programInfo"></small>
+<!-- 暂不公开完整模块入口；保留解析、校验与注册能力。 -->
+<div id="moduleImport" hidden>
+<input id="localFiles" type="file" accept=".json,.png,.wav" multiple hidden>
+<button type="button" class="word" id="loadPack">＋ 导入本地模块</button>
+<small role="status" id="importState">同时选择一份 JSON 和引用的 PNG、WAV。只在本次窗口使用，保留本机草稿。</small>
+</div>
+</section>
+<div id="quickActions"><button id="helpQuick" class="word">操作说明</button></div>
+<div class="settings-about"><span>关于</span><a class="project-repository-link" href="https://github.com/we-used-to-be/Fireworks-Simulator" target="_blank" rel="noopener noreferrer"><svg class="project-mark" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.49c-2.22.48-2.69-1.07-2.69-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.22.82 1.22.82.71 1.22 1.87.87 2.33.67.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.22 2.2.82a7.65 7.65 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.23c0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg><span>项目仓库</span><svg class="project-external" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 5 11"/></svg></a></div>
+</div>
+</dialog>
+<dialog id="sharePanel" aria-labelledby="shareTitle">
+  <header><strong id="shareTitle">保存与分享</strong><button id="closeShare" aria-label="关闭保存与分享">×</button></header>
+  <section id="shareLayout">
+    <div id="framing">
+      <div><canvas id="proof" aria-label="构图和题字预览"></canvas></div>
+      <small id="frameSize"></small>
+    </div>
+    <fieldset id="exportFields">
+      <div class="savePair">
+        <label>画幅<select id="aspect"><option value="landscape">16∶9　横屏</option><option value="portrait">9∶16　竖屏</option><option value="square">1∶1　方形</option></select></label>
+        <label>分辨率<select id="pixels"><option value="1080">高清 · 1080</option><option value="2160">超清 · 2160</option></select></label>
+      </div>
+      <label>祝福语<input id="dedicate" maxlength="32" placeholder="可留空，保留纯画面"></label>
+      <div class="savePair">
+        <label>日期<input id="occasion" maxlength="20" placeholder="选填"></label>
+        <label>片尾署名<input id="signature" maxlength="32" placeholder="选填"></label>
+      </div>
+      <div class="savePair">
+        <label>视频起点<select id="clipStart"><option value="now">当前画面</option><option value="head">从头开始</option></select></label>
+        <label>视频时长<select id="clipLength"><option value="5">5 秒</option><option value="15" selected>15 秒</option><option value="30">30 秒</option><option value="60">60 秒</option><option value="full">完整一场</option></select></label>
+      </div>
+      <label>视频声音<select id="soundMix"><option value="silent">无声</option><option value="effects">烟花与环境声</option><option value="music">烟花、环境声与已选本地配乐</option></select></label>
+    </fieldset>
+  </section>
+  <small id="shareHint"></small>
+  <footer>
+    <button id="savePhoto">保存 PNG</button>
+    <button id="saveMovie">导出视频</button>
+    <button id="savePage">分享离线网页</button>
+    <button id="cancelSave" hidden>取消导出</button>
+  </footer>
+  <progress id="encoding" max="1" value="0" aria-label="导出进度" hidden></progress>
+  <small id="shareState" role="status"></small>
+</dialog>
+<button id="retry" class="word" hidden>重试</button>
+<dialog id="guide" class="scroll-dialog" aria-label="关于与操作">
+<header><h1>烟花模拟器</h1><form method="dialog"><button aria-label="关闭">×</button></form></header>
+<div id="guideBody" class="dialog-body" tabindex="0" role="region" aria-label="操作说明与素材署名">
+<section class="guide-section">
+  <h2>基础操作</h2>
+  <ul>
+    <li>点击天空燃放，长按蓄力，拖动可沿途燃放；最多同时 <span id="liveLimit"></span> 枚。</li>
+    <li>花谱可选择花型、队形、规模、拖尾和配色，也可试放单枚烟花。</li>
+    <li>每枚烟花的色彩、烟雾和消散时间会略有变化。</li>
+  </ul>
+</section>
+<section class="guide-section">
+  <h2>烟花秀与录制</h2>
+  <ul>
+    <li>打开烟花秀：直接「播放」，或「应用」停在开头。支持收藏、播放列表和连播，拖动进度条会清除临时加放。</li>
+    <li>点「＋」新建烟花秀、导入 JSON 或复制 AI 提示词。预设的编辑结果保存为副本；可导出 JSON 备份作品。</li>
+    <li>录制从首枚发射开始，最长记录间隔 15 秒；结束录制后可编辑独立草稿。录制中不能跳转进度。</li>
+    <li>时间轴支持框选、移时、镜像、复制、样式和花阵保存；贴水花立即绽放，与上一枚高空花同开可设 3.07 秒间隔。</li>
+    <li>选择本地配乐后可按节拍编排。保存与分享支持 PNG、WebM 和离线分享页。配乐仅在主动选择时混入视频，不随分享页保存。</li>
+  </ul>
+</section>
+<section class="guide-section">
+  <h2>快捷键</h2>
+  <dl class="guide-keys">
+    <div><dt><kbd>Q</kbd></dt><dd>花谱</dd></div>
+    <div><dt><kbd>S</kbd></dt><dd>选择场景</dd></div>
+    <div><dt><kbd>A</kbd></dt><dd>自动／自由燃放</dd></div>
+    <div><dt><kbd>E</kbd></dt><dd>烟花秀</dd></div>
+    <div><dt><kbd>V</kbd></dt><dd>开始／结束录制</dd></div>
+    <div><dt><kbd>D</kbd></dt><dd>保存与分享</dd></div>
+    <div><dt><kbd>Enter</kbd></dt><dd>在选点燃放</dd></div>
+    <div><dt><kbd>1</kbd>–<kbd>5</kbd></dt><dd>从左至右追加</dd></div>
+    <div><dt><kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd></dt><dd>微调选点</dd></div>
+    <div><dt><kbd>空格</kbd> / <kbd>P</kbd></dt><dd>暂停／继续</dd></div>
+    <div><dt><kbd>R</kbd></dt><dd>从头重播</dd></div>
+    <div><dt><kbd>M</kbd></dt><dd>声音开关</dd></div>
+    <div><dt><kbd>F</kbd></dt><dd>全屏</dd></div>
+    <div><dt><kbd>H</kbd></dt><dd>隐藏控制栏</dd></div>
+    <div><dt><kbd>Esc</kbd></dt><dd>关闭面板／退出全屏</dd></div>
+    <div><dt><kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>Z</kbd></dt><dd>撤销（加 Shift 重做）</dd></div>
+  </dl>
+</section>
+<section class="guide-section">
+  <h2>观赏设置</h2>
+  <p>调整自动节奏、场景、画质、音量与水面效果。对快速闪光敏感可开启减弱闪光、减少动态效果。4K 导出需要较多内存和磁盘空间。</p>
+</section>
+<section class="guide-section guide-about">
+  <h2>关于项目</h2>
+  <p>烟花模拟器 · Fireworks Simulator。五景远岸为原创图，水波、烟花及倒影实时渲染。分享前请确认素材授权并保留署名。</p>
+<small><span id="soundCredit">实录来自 Freesound，已裁剪、调速、滤波与混音。<br>
+<a target="_blank" rel="noopener" href="https://freesound.org/people/Dan_AudioFile/sounds/616286/">Fireworks, single, large, distant, long echo .mono.wav</a> · Dan_AudioFile · <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><br>
+<a target="_blank" rel="noopener" href="https://freesound.org/people/TRP/sounds/573163/">TRP</a> · 
+<a target="_blank" rel="noopener" href="https://freesound.org/people/hotemogf/sounds/647300/">hotemogf</a> · 
+<a target="_blank" rel="noopener" href="https://freesound.org/people/Rudmer_Rotteveel/sounds/336008/">Rudmer_Rotteveel</a>
+<a target="_blank" rel="noopener" href="https://freesound.org/people/Rudmer_Rotteveel/sounds/336009/">②</a> · CC0</span></small>
+</section>
+</div>
+</dialog>
+<!--LICENSE-->
+<script id="presentation" type="application/json">null</script>
+<script>/* BUNDLE */</script>
+</html>

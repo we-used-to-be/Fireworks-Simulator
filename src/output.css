@@ -1,0 +1,55 @@
+#sharePanel{
+  width:min(94vw,810px);max-width:none;max-height:94dvh;
+  inset:0;transform:none;margin:auto;padding:17px 23px;
+  background:linear-gradient(135deg,#12273e,#081627);
+  font-size:13px;line-height:1.6;scrollbar-color:#61778c transparent
+}
+#sharePanel::backdrop{background:radial-gradient(ellipse at 50% 0,#152a42,#040b17 82%)}
+#sharePanel header,#sharePanel footer{display:flex;align-items:center;gap:10px}
+#sharePanel header{justify-content:space-between;margin-bottom:12px}
+#sharePanel strong{font-weight:500;font-size:18px;letter-spacing:.12em}
+#sharePanel button{float:none;width:auto;border-radius:10px;font-size:13px;padding:0 14px;height:38px}
+#sharePanel #closeShare{font-size:23px;width:32px;height:32px}
+#shareLayout{display:grid;grid-template-columns:1.18fr 1fr;gap:22px}
+#framing{min-width:0;display:flex;flex-direction:column;gap:7px;text-align:center}
+#framing>div{position:relative;flex:1;min-height:140px;border-radius:13px;background:#030b18;overflow:hidden}
+#proof{position:absolute;width:100%;height:100%;object-fit:contain;inset:0}
+#exportFields{margin:0;padding:0;border:0;min-width:0;display:grid;gap:11px}
+#exportFields label{display:grid;gap:4px;font-size:12px;color:#b3c9df;min-width:0}
+.savePair{display:grid;grid-template-columns:1fr 1fr;gap:10px;min-width:0}
+#exportFields input,#exportFields select{
+  width:100%;min-width:0;max-width:none;min-height:36px;border-radius:9px;
+  background:#081729;color:#e4effb;border:1px solid #aacaef2b;font-size:13px;padding:6px 9px
+}
+#exportFields input{cursor:text}
+#exportFields input::placeholder{color:#8ca4bd}
+#sharePanel :disabled{opacity:.55;cursor:default}
+#shareHint{margin:16px 0 12px;line-height:1.7}
+#sharePanel footer{border-top:1px solid #aacaef23;padding-top:14px}
+#sharePanel footer button{background:#b3d6fc15;flex:1;white-space:nowrap}
+#sharePanel #savePhoto{background:#f4dcba;color:#132133;font-weight:600}
+#sharePanel footer button:hover:enabled{box-shadow:inset 0 0 0 1px #ffddaa}
+#sharePanel #cancelSave{color:#ffd499}
+#shareState{color:#f4d39f;min-height:20px;margin-top:9px}
+#encoding{width:100%;height:6px;accent-color:#f7d499}
+#dedication{position:fixed;inset:0;text-align:center;color:#ffe8c3;pointer-events:none;text-shadow:0 2px 9px #000}
+#dedication div{position:absolute;top:0;width:100%;padding:5vh 6vw;background:linear-gradient(#040b18a8,transparent)}
+#dedication strong{font:normal clamp(19px,4.8vmin,65px) Georgia,"Songti SC",SimSun,serif}
+#dedication span{display:block;margin-top:1vh;font-size:clamp(12px,2.2vmin,31px);color:#d4e1f5}
+#dedication p{position:absolute;bottom:9%;margin:0 7%;width:86%;font:normal clamp(16px,3vmin,42px) Georgia,"Songti SC",SimSun,serif}
+#dedication strong,#dedication p{overflow-wrap:anywhere}
+body:not(.quiet) #dedication p{bottom:calc(var(--bar-stack,100px) + 6vh)}
+body:has(#composer:not([hidden])) #dedication{display:none}
+@media(max-width:690px){
+  #sharePanel{padding:13px 15px}
+  #shareLayout{grid-template-columns:100%;gap:8px}
+  #framing>div{min-height:clamp(124px,22dvh,200px)}
+  #sharePanel header{margin-bottom:8px}
+  #exportFields{gap:6px}
+  #sharePanel footer{gap:5px}
+  #sharePanel footer button{font-size:12px;padding:0 4px}
+  #shareHint{margin:10px 0}
+}
+@media(max-height:500px) and (min-width:550px){
+  #shareLayout{grid-template-columns:.9fr 1.1fr}
+}

@@ -1,0 +1,3597 @@
+{
+  "version": 1,
+  "name": "天空之镜",
+  "scene": "uyuni",
+  "cues": [
+    {
+      "kind": "waterburst",
+      "x": 0.145,
+      "y": 0.37,
+      "color": "#ff9426",
+      "power": 0.98,
+      "gap": 0
+    },
+    {
+      "kind": "waterburst",
+      "x": 0.323,
+      "y": 0.37,
+      "color": "#ff9426",
+      "power": 0.98,
+      "gap": 0
+    },
+    {
+      "kind": "waterburst",
+      "x": 0.5,
+      "y": 0.37,
+      "color": "#ff9426",
+      "power": 0.98,
+      "gap": 0
+    },
+    {
+      "kind": "waterburst",
+      "x": 0.677,
+      "y": 0.37,
+      "color": "#ff9426",
+      "power": 0.98,
+      "gap": 0
+    },
+    {
+      "kind": "waterburst",
+      "x": 0.855,
+      "y": 0.37,
+      "color": "#ff9426",
+      "power": 0.98,
+      "gap": 0
+    },
+    {
+      "kind": "peony",
+      "x": 0.107,
+      "y": 0.36,
+      "color": "#ff9426",
+      "power": 0.94,
+      "gap": 0
+    },
+    {
+      "kind": "peony",
+      "x": 0.238,
+      "y": 0.288,
+      "color": "#ff9426",
+      "power": 0.94,
+      "gap": 0
+    },
+    {
+      "kind": "heart",
+      "x": 0.369,
+      "y": 0.244,
+      "color": "#ff9426",
+      "power": 0.94,
+      "gap": 0
+    },
+    {
+      "kind": "heart",
+      "x": 0.5,
+      "y": 0.23,
+      "color": "#ff9426",
+      "power": 0.94,
+      "gap": 0
+    },
+    {
+      "kind": "heart",
+      "x": 0.631,
+      "y": 0.244,
+      "color": "#ff9426",
+      "power": 0.94,
+      "gap": 0
+    },
+    {
+      "kind": "peony",
+      "x": 0.762,
+      "y": 0.288,
+      "color": "#ff9426",
+      "power": 0.94,
+      "gap": 0
+    },
+    {
+      "kind": "peony",
+      "x": 0.893,
+      "y": 0.36,
+      "color": "#ff9426",
+      "power": 0.94,
+      "gap": 0
+    },
+    {
+      "kind": "peony",
+      "x": 0.145,
+      "y": 0.23,
+      "color": "#ff285d",
+      "power": 1.16,
+      "gap": 3.3
+    },
+    {
+      "kind": "peony",
+      "x": 0.323,
+      "y": 0.358,
+      "color": "#ff285d",
+      "power": 1.16,
+      "gap": 0
+    },
+    {
+      "kind": "peony",
+      "x": 0.5,
+      "y": 0.4,
+      "color": "#ff285d",
+      "power": 1.16,
+      "gap": 0
+    },
+    {
+      "kind": "peony",
+      "x": 0.677,
+      "y": 0.358,
+      "color": "#ff285d",
+      "power": 1.16,
+      "gap": 0
+    },
+    {
+      "kind": "peony",
+      "x": 0.855,
+      "y": 0.23,
+      "color": "#ff285d",
+      "power": 1.16,
+      "gap": 0
+    },
+    {
+      "kind": "fan",
+      "x": 0.145,
+      "y": 0.39,
+      "color": "#ff9426",
+      "power": 0.92,
+      "gap": 6.27
+    },
+    {
+      "kind": "fan",
+      "x": 0.323,
+      "y": 0.39,
+      "color": "#ff9426",
+      "power": 0.92,
+      "gap": 0
+    },
+    {
+      "kind": "fan",
+      "x": 0.5,
+      "y": 0.39,
+      "color": "#ff9426",
+      "power": 0.92,
+      "gap": 0
+    },
+    {
+      "kind": "fan",
+      "x": 0.677,
+      "y": 0.39,
+      "color": "#ff9426",
+      "power": 0.92,
+      "gap": 0
+    },
+    {
+      "kind": "fan",
+      "x": 0.855,
+      "y": 0.39,
+      "color": "#ff9426",
+      "power": 0.92,
+      "gap": 0
+    },
+    {
+      "kind": "chrysanthemum",
+      "x": 0.145,
+      "y": 0.305,
+      "color": "#ff9426",
+      "power": 1.17,
+      "gap": 0.03
+    },
+    {
+      "kind": "mille",
+      "x": 0.323,
+      "y": 0.226,
+      "color": "#369dff",
+      "power": 1.17,
+      "gap": 0
+    },
+    {
+      "kind": "brocade",
+      "x": 0.5,
+      "y": 0.2,
+      "color": "#ff9426",
+      "power": 1.17,
+      "gap": 0
+    },
+    {
+      "kind": "mille",
+      "x": 0.677,
+      "y": 0.226,
+      "color": "#369dff",
+      "power": 1.17,
+      "gap": 0
+    },
+    {
+      "kind": "chrysanthemum",
+      "x": 0.855,
+      "y": 0.305,
+      "color": "#ff9426",
+      "power": 1.17,
+      "gap": 0
+    },
+    {
+      "kind": "fan",
+      "x": 0.215,
+      "y": 0.38,
+      "color": "#ff285d",
+      "gap": 3.07
+    },
+    {
+      "kind": "fan",
+      "x": 0.785,
+      "y": 0.38,
+      "color": "#ff285d",
+      "gap": 0
+    },
+    {
+      "kind": "ring",
+      "x": 0.5,
+      "y": 0.4,
+      "color": "#369dff",
+      "power": 1.04,
+      "gap": 0.33
+    },
+    {
+      "kind": "ring",
+      "x": 0.323,
+      "y": 0.37,
+      "color": "#369dff",
+      "power": 1.04,
+      "gap": 0.32
+    },
+    {
+      "kind": "ring",
+      "x": 0.677,
+      "y": 0.37,
+      "color": "#369dff",
+      "power": 1.04,
+      "gap": 0
+    },
+    {
+      "kind": "ring",
+      "x": 0.145,
+      "y": 0.28,
+      "color": "#369dff",
+      "power": 1.04,
+      "gap": 0.32
+    },
+    {
+      "kind": "ring",
+      "x": 0.855,
+      "y": 0.28,
+      "color": "#369dff",
+      "power": 1.04,
+      "gap": 0
+    },
+    {
+      "kind": "cross",
+      "x": 0.145,
+      "y": 0.35,
+      "color": "#ff285d",
+      "power": 1.13,
+      "gap": 3.16
+    },
+    {
+      "kind": "cross",
+      "x": 0.323,
+      "y": 0.275,
+      "color": "#ff285d",
+      "power": 1.13,
+      "gap": 0
+    },
+    {
+      "kind": "cross",
+      "x": 0.5,
+      "y": 0.25,
+      "color": "#ff285d",
+      "power": 1.13,
+      "gap": 0
+    },
+    {
+      "kind": "cross",
+      "x": 0.677,
+      "y": 0.275,
+      "color": "#ff285d",
+      "power": 1.13,
+      "gap": 0
+    },
+    {
+      "kind": "cross",
+      "x": 0.855,
+      "y": 0.35,
+      "color": "#ff285d",
+      "power": 1.13,
+      "gap": 0
+    },
+    {
+      "kind": "saturn",
+      "x": 0.215,
+      "y": 0.31,
+      "color": "#369dff",
+      "power": 1.22,
+      "gap": 4
+    },
+    {
+      "kind": "saturn",
+      "x": 0.5,
+      "y": 0.24,
+      "color": "#369dff",
+      "power": 1.22,
+      "gap": 0
+    },
+    {
+      "kind": "saturn",
+      "x": 0.785,
+      "y": 0.31,
+      "color": "#369dff",
+      "power": 1.22,
+      "gap": 0
+    },
+    {
+      "kind": "waterburst",
+      "x": 0.145,
+      "y": 0.39,
+      "color": "#ff9426",
+      "power": 0.91,
+      "gap": 3.07
+    },
+    {
+      "kind": "waterburst",
+      "x": 0.323,
+      "y": 0.39,
+      "color": "#ff9426",
+      "power": 0.91,
+      "gap": 0
+    },
+    {
+      "kind": "waterburst",
+      "x": 0.5,
+      "y": 0.39,
+      "color": "#ff9426",
+      "power": 0.91,
+      "gap": 0
+    },
+    {
+      "kind": "waterburst",
+      "x": 0.677,
+      "y": 0.39,
+      "color": "#ff9426",
+      "power": 0.91,
+      "gap": 0
+    },
+    {
+      "kind": "waterburst",
+      "x": 0.855,
+      "y": 0.39,
+      "color": "#ff9426",
+      "power": 0.91,
+      "gap": 0
+    },
+    {
+      "kind": "peony",
+      "x": 0.145,
+      "y": 0.25,
+      "color": "#ff285d",
+      "power": 1.23,
+      "gap": 0.53
+    },
+    {
+      "kind": "peony",
+      "x": 0.382,
+      "y": 0.321,
+      "color": "#ff285d",
+      "power": 1.23,
+      "gap": 0
+    },
+    {
+      "kind": "peony",
+      "x": 0.618,
+      "y": 0.321,
+      "color": "#ff285d",
+      "power": 1.23,
+      "gap": 0
+    },
+    {
+      "kind": "peony",
+      "x": 0.855,
+      "y": 0.25,
+      "color": "#ff285d",
+      "power": 1.23,
+      "gap": 0
+    },
+    {
+      "kind": "ring",
+      "x": 0.215,
+      "y": 0.25,
+      "color": "#369dff",
+      "power": 1.24,
+      "gap": 2.7
+    },
+    {
+      "kind": "mille",
+      "x": 0.5,
+      "y": 0.21,
+      "color": "#369dff",
+      "power": 1.24,
+      "gap": 0
+    },
+    {
+      "kind": "ring",
+      "x": 0.785,
+      "y": 0.25,
+      "color": "#369dff",
+      "power": 1.24,
+      "gap": 0
+    },
+    {
+      "kind": "chrysanthemum",
+      "x": 0.145,
+      "y": 0.365,
+      "color": "#ff9426",
+      "power": 1.18,
+      "gap": 2.9
+    },
+    {
+      "kind": "chrysanthemum",
+      "x": 0.323,
+      "y": 0.253,
+      "color": "#ff9426",
+      "power": 1.18,
+      "gap": 0
+    },
+    {
+      "kind": "chrysanthemum",
+      "x": 0.5,
+      "y": 0.215,
+      "color": "#ff9426",
+      "power": 1.18,
+      "gap": 0
+    },
+    {
+      "kind": "chrysanthemum",
+      "x": 0.677,
+      "y": 0.253,
+      "color": "#ff9426",
+      "power": 1.18,
+      "gap": 0
+    },
+    {
+      "kind": "chrysanthemum",
+      "x": 0.855,
+      "y": 0.365,
+      "color": "#ff9426",
+      "power": 1.18,
+      "gap": 0
+    },
+    {
+      "kind": "cross",
+      "x": 0.145,
+      "y": 0.245,
+      "color": "#369dff",
+      "power": 1.12,
+      "gap": 2.8
+    },
+    {
+      "kind": "shifting",
+      "x": 0.323,
+      "y": 0.339,
+      "color": "#369dff",
+      "power": 1.12,
+      "gap": 0
+    },
+    {
+      "kind": "cross",
+      "x": 0.5,
+      "y": 0.37,
+      "color": "#369dff",
+      "power": 1.12,
+      "gap": 0
+    },
+    {
+      "kind": "shifting",
+      "x": 0.677,
+      "y": 0.339,
+      "color": "#369dff",
+      "power": 1.12,
+      "gap": 0
+    },
+    {
+      "kind": "cross",
+      "x": 0.855,
+      "y": 0.245,
+      "color": "#369dff",
+      "power": 1.12,
+      "gap": 0
+    },
+    {
+      "kind": "fan",
+      "x": 0.215,
+      "y": 0.36,
+      "color": "#ff285d",
+      "gap": 0.27
+    },
+    {
+      "kind": "fan",
+      "x": 0.785,
+      "y": 0.36,
+      "color": "#ff285d",
+      "gap": 0
+    },
+    {
+      "kind": "heart",
+      "x": 0.215,
+      "y": 0.275,
+      "color": "#ff9426",
+      "power": 1.18,
+      "gap": 3.03
+    },
+    {
+      "kind": "heart",
+      "x": 0.5,
+      "y": 0.225,
+      "color": "#ff9426",
+      "power": 1.18,
+      "gap": 0
+    },
+    {
+      "kind": "heart",
+      "x": 0.785,
+      "y": 0.275,
+      "color": "#ff9426",
+      "power": 1.18,
+      "gap": 0
+    },
+    {
+      "kind": "cascade",
+      "x": 0.215,
+      "y": 0.255,
+      "color": "#ff9426",
+      "power": 1.21,
+      "gap": 6.5
+    },
+    {
+      "kind": "cascade",
+      "x": 0.5,
+      "y": 0.22,
+      "color": "#ff9426",
+      "power": 1.21,
+      "gap": 0
+    },
+    {
+      "kind": "cascade",
+      "x": 0.785,
+      "y": 0.255,
+      "color": "#ff9426",
+      "power": 1.21,
+      "gap": 0
+    },
+    {
+      "kind": "waterburst",
+      "x": 0.107,
+      "y": 0.4,
+      "color": "#ff285d",
+      "power": 0.82,
+      "gap": 0.07
+    },
+    {
+      "kind": "waterburst",
+      "x": 0.893,
+      "y": 0.4,
+      "color": "#ff285d",
+      "power": 0.82,
+      "gap": 0
+    },
+    {
+      "kind": "waterburst",
+      "x": 0.238,
+      "y": 0.4,
+      "color": "#ff285d",
+      "power": 0.82,
+      "gap": 0.33
+    },
+    {
+      "kind": "waterburst",
+      "x": 0.762,
+      "y": 0.4,
+      "color": "#ff285d",
+      "power": 0.82,
+      "gap": 0
+    },
+    {
+      "kind": "waterburst",
+      "x": 0.369,
+      "y": 0.4,
+      "color": "#ff285d",
+      "power": 0.82,
+      "gap": 0.34
+    },
+    {
+      "kind": "waterburst",
+      "x": 0.631,
+      "y": 0.4,
+      "color": "#ff285d",
+      "power": 0.82,
+      "gap": 0
+    },
+    {
+      "kind": "waterburst",
+      "x": 0.5,
+      "y": 0.4,
+      "color": "#ff285d",
+      "power": 0.82,
+      "gap": 0.33
+    },
+    {
+      "kind": "peony",
+      "x": 0.145,
+      "y": 0.3,
+      "color": "#369dff",
+      "power": 1.15,
+      "gap": 1.33
+    },
+    {
+      "kind": "peony",
+      "x": 0.323,
+      "y": 0.367,
+      "color": "#369dff",
+      "power": 1.15,
+      "gap": 0
+    },
+    {
+      "kind": "peony",
+      "x": 0.5,
+      "y": 0.39,
+      "color": "#369dff",
+      "power": 1.15,
+      "gap": 0
+    },
+    {
+      "kind": "peony",
+      "x": 0.677,
+      "y": 0.367,
+      "color": "#369dff",
+      "power": 1.15,
+      "gap": 0
+    },
+    {
+      "kind": "peony",
+      "x": 0.855,
+      "y": 0.3,
+      "color": "#369dff",
+      "power": 1.15,
+      "gap": 0
+    },
+    {
+      "kind": "ring",
+      "x": 0.145,
+      "y": 0.33,
+      "color": "#ff9426",
+      "power": 1.05,
+      "gap": 4
+    },
+    {
+      "kind": "ring",
+      "x": 0.382,
+      "y": 0.241,
+      "color": "#ff9426",
+      "power": 1.05,
+      "gap": 0
+    },
+    {
+      "kind": "ring",
+      "x": 0.618,
+      "y": 0.241,
+      "color": "#ff9426",
+      "power": 1.05,
+      "gap": 0
+    },
+    {
+      "kind": "ring",
+      "x": 0.855,
+      "y": 0.33,
+      "color": "#ff9426",
+      "power": 1.05,
+      "gap": 0
+    },
+    {
+      "kind": "heart",
+      "x": 0.215,
+      "y": 0.295,
+      "color": "#ff285d",
+      "power": 1.13,
+      "gap": 4.9
+    },
+    {
+      "kind": "heart",
+      "x": 0.5,
+      "y": 0.26,
+      "color": "#ff285d",
+      "power": 1.13,
+      "gap": 0
+    },
+    {
+      "kind": "heart",
+      "x": 0.785,
+      "y": 0.295,
+      "color": "#ff285d",
+      "power": 1.13,
+      "gap": 0
+    },
+    {
+      "kind": "fan",
+      "x": 0.145,
+      "y": 0.395,
+      "color": "#ff9426",
+      "power": 0.9,
+      "gap": 3.07
+    },
+    {
+      "kind": "fan",
+      "x": 0.323,
+      "y": 0.395,
+      "color": "#ff9426",
+      "power": 0.9,
+      "gap": 0
+    },
+    {
+      "kind": "fan",
+      "x": 0.5,
+      "y": 0.395,
+      "color": "#ff9426",
+      "power": 0.9,
+      "gap": 0
+    },
+    {
+      "kind": "fan",
+      "x": 0.677,
+      "y": 0.395,
+      "color": "#ff9426",
+      "power": 0.9,
+      "gap": 0
+    },
+    {
+      "kind": "fan",
+      "x": 0.855,
+      "y": 0.395,
+      "color": "#ff9426",
+      "power": 0.9,
+      "gap": 0
+    },
+    {
+      "kind": "cross",
+      "x": 0.145,
+      "y": 0.23,
+      "color": "#369dff",
+      "power": 1.22,
+      "gap": 0.03
+    },
+    {
+      "kind": "cross",
+      "x": 0.382,
+      "y": 0.346,
+      "color": "#369dff",
+      "power": 1.22,
+      "gap": 0
+    },
+    {
+      "kind": "cross",
+      "x": 0.618,
+      "y": 0.346,
+      "color": "#369dff",
+      "power": 1.22,
+      "gap": 0
+    },
+    {
+      "kind": "cross",
+      "x": 0.855,
+      "y": 0.23,
+      "color": "#369dff",
+      "power": 1.22,
+      "gap": 0
+    },
+    {
+      "kind": "saturn",
+      "x": 0.215,
+      "y": 0.265,
+      "color": "#ff9426",
+      "power": 1.17,
+      "gap": 3.1
+    },
+    {
+      "kind": "saturn",
+      "x": 0.5,
+      "y": 0.22,
+      "color": "#ff9426",
+      "power": 1.17,
+      "gap": 0
+    },
+    {
+      "kind": "saturn",
+      "x": 0.785,
+      "y": 0.265,
+      "color": "#ff9426",
+      "power": 1.17,
+      "gap": 0
+    },
+    {
+      "kind": "peony",
+      "x": 0.107,
+      "y": 0.395,
+      "color": "#ff285d",
+      "power": 1.15,
+      "gap": 3.2
+    },
+    {
+      "kind": "peony",
+      "x": 0.238,
+      "y": 0.298,
+      "color": "#ff285d",
+      "power": 1.15,
+      "gap": 0
+    },
+    {
+      "kind": "peony",
+      "x": 0.369,
+      "y": 0.239,
+      "color": "#ff285d",
+      "power": 1.15,
+      "gap": 0
+    },
+    {
+      "kind": "peony",
+      "x": 0.5,
+      "y": 0.22,
+      "color": "#ff285d",
+      "power": 1.15,
+      "gap": 0
+    },
+    {
+      "kind": "peony",
+      "x": 0.631,
+      "y": 0.239,
+      "color": "#ff285d",
+      "power": 1.15,
+      "gap": 0
+    },
+    {
+      "kind": "peony",
+      "x": 0.762,
+      "y": 0.298,
+      "color": "#ff285d",
+      "power": 1.15,
+      "gap": 0
+    },
+    {
+      "kind": "peony",
+      "x": 0.893,
+      "y": 0.395,
+      "color": "#ff285d",
+      "power": 1.15,
+      "gap": 0
+    },
+    {
+      "kind": "mille",
+      "x": 0.145,
+      "y": 0.23,
+      "color": "#ff9426",
+      "power": 1.1,
+      "gap": 3
+    },
+    {
+      "kind": "mille",
+      "x": 0.323,
+      "y": 0.313,
+      "color": "#ff9426",
+      "power": 1.1,
+      "gap": 0
+    },
+    {
+      "kind": "mille",
+      "x": 0.5,
+      "y": 0.34,
+      "color": "#ff9426",
+      "power": 1.1,
+      "gap": 0
+    },
+    {
+      "kind": "mille",
+      "x": 0.677,
+      "y": 0.313,
+      "color": "#ff9426",
+      "power": 1.1,
+      "gap": 0
+    },
+    {
+      "kind": "mille",
+      "x": 0.855,
+      "y": 0.23,
+      "color": "#ff9426",
+      "power": 1.1,
+      "gap": 0
+    },
+    {
+      "kind": "heart",
+      "x": 0.215,
+      "y": 0.27,
+      "color": "#ff285d",
+      "power": 1.19,
+      "gap": 6.9
+    },
+    {
+      "kind": "heart",
+      "x": 0.5,
+      "y": 0.24,
+      "color": "#ff285d",
+      "power": 1.19,
+      "gap": 0
+    },
+    {
+      "kind": "heart",
+      "x": 0.785,
+      "y": 0.27,
+      "color": "#ff285d",
+      "power": 1.19,
+      "gap": 0
+    },
+    {
+      "kind": "waterburst",
+      "x": 0.107,
+      "y": 0.4,
+      "color": "#369dff",
+      "power": 0.92,
+      "gap": 0.27
+    },
+    {
+      "kind": "waterburst",
+      "x": 0.238,
+      "y": 0.4,
+      "color": "#369dff",
+      "power": 0.92,
+      "gap": 0
+    },
+    {
+      "kind": "waterburst",
+      "x": 0.369,
+      "y": 0.4,
+      "color": "#369dff",
+      "power": 0.92,
+      "gap": 0
+    },
+    {
+      "kind": "waterburst",
+      "x": 0.5,
+      "y": 0.4,
+      "color": "#369dff",
+      "power": 0.92,
+      "gap": 0
+    },
+    {
+      "kind": "waterburst",
+      "x": 0.631,
+      "y": 0.4,
+      "color": "#369dff",
+      "power": 0.92,
+      "gap": 0
+    },
+    {
+      "kind": "waterburst",
+      "x": 0.762,
+      "y": 0.4,
+      "color": "#369dff",
+      "power": 0.92,
+      "gap": 0
+    },
+    {
+      "kind": "waterburst",
+      "x": 0.893,
+      "y": 0.4,
+      "color": "#369dff",
+      "power": 0.92,
+      "gap": 0
+    },
+    {
+      "kind": "saturn",
+      "x": 0.215,
+      "y": 0.26,
+      "color": "#ff9426",
+      "power": 1.26,
+      "gap": 2.53
+    },
+    {
+      "kind": "saturn",
+      "x": 0.5,
+      "y": 0.215,
+      "color": "#ff9426",
+      "power": 1.26,
+      "gap": 0
+    },
+    {
+      "kind": "saturn",
+      "x": 0.785,
+      "y": 0.26,
+      "color": "#ff9426",
+      "power": 1.26,
+      "gap": 0
+    },
+    {
+      "kind": "ring",
+      "x": 0.145,
+      "y": 0.25,
+      "color": "#ff285d",
+      "power": 1.11,
+      "gap": 2
+    },
+    {
+      "kind": "peony",
+      "x": 0.323,
+      "y": 0.363,
+      "color": "#ff285d",
+      "power": 1.11,
+      "gap": 0
+    },
+    {
+      "kind": "ring",
+      "x": 0.5,
+      "y": 0.4,
+      "color": "#ff285d",
+      "power": 1.11,
+      "gap": 0
+    },
+    {
+      "kind": "peony",
+      "x": 0.677,
+      "y": 0.363,
+      "color": "#ff285d",
+      "power": 1.11,
+      "gap": 0
+    },
+    {
+      "kind": "ring",
+      "x": 0.855,
+      "y": 0.25,
+      "color": "#ff285d",
+      "power": 1.11,
+      "gap": 0
+    },
+    {
+      "kind": "mille",
+      "x": 0.215,
+      "y": 0.255,
+      "color": "#369dff",
+      "power": 1.23,
+      "gap": 6.2
+    },
+    {
+      "kind": "mille",
+      "x": 0.5,
+      "y": 0.21,
+      "color": "#369dff",
+      "power": 1.23,
+      "gap": 0
+    },
+    {
+      "kind": "mille",
+      "x": 0.785,
+      "y": 0.255,
+      "color": "#369dff",
+      "power": 1.23,
+      "gap": 0
+    },
+    {
+      "kind": "fan",
+      "x": 0.215,
+      "y": 0.39,
+      "color": "#369dff",
+      "gap": 0.47
+    },
+    {
+      "kind": "fan",
+      "x": 0.785,
+      "y": 0.39,
+      "color": "#369dff",
+      "gap": 0
+    },
+    {
+      "kind": "peony",
+      "x": 0.145,
+      "y": 0.315,
+      "color": "#ff9426",
+      "power": 1.2,
+      "gap": 2.53
+    },
+    {
+      "kind": "peony",
+      "x": 0.323,
+      "y": 0.289,
+      "color": "#ff9426",
+      "power": 1.2,
+      "gap": 0
+    },
+    {
+      "kind": "peony",
+      "x": 0.5,
+      "y": 0.28,
+      "color": "#ff9426",
+      "power": 1.2,
+      "gap": 0
+    },
+    {
+      "kind": "peony",
+      "x": 0.677,
+      "y": 0.289,
+      "color": "#ff9426",
+      "power": 1.2,
+      "gap": 0
+    },
+    {
+      "kind": "peony",
+      "x": 0.855,
+      "y": 0.315,
+      "color": "#ff9426",
+      "power": 1.2,
+      "gap": 0
+    },
+    {
+      "kind": "waterburst",
+      "x": 0.145,
+      "y": 0.36,
+      "color": "#ff285d",
+      "power": 0.95,
+      "gap": 5.37
+    },
+    {
+      "kind": "waterburst",
+      "x": 0.323,
+      "y": 0.36,
+      "color": "#ff285d",
+      "power": 0.95,
+      "gap": 0
+    },
+    {
+      "kind": "waterburst",
+      "x": 0.5,
+      "y": 0.36,
+      "color": "#ff285d",
+      "power": 0.95,
+      "gap": 0
+    },
+    {
+      "kind": "waterburst",
+      "x": 0.677,
+      "y": 0.36,
+      "color": "#ff285d",
+      "power": 0.95,
+      "gap": 0
+    },
+    {
+      "kind": "waterburst",
+      "x": 0.855,
+      "y": 0.36,
+      "color": "#ff285d",
+      "power": 0.95,
+      "gap": 0
+    },
+    {
+      "kind": "ring",
+      "x": 0.107,
+      "y": 0.36,
+      "color": "#369dff",
+      "power": 0.94,
+      "gap": 1.43
+    },
+    {
+      "kind": "ring",
+      "x": 0.238,
+      "y": 0.288,
+      "color": "#369dff",
+      "power": 0.94,
+      "gap": 0
+    },
+    {
+      "kind": "saturn",
+      "x": 0.369,
+      "y": 0.244,
+      "color": "#369dff",
+      "power": 0.94,
+      "gap": 0
+    },
+    {
+      "kind": "ring",
+      "x": 0.5,
+      "y": 0.23,
+      "color": "#369dff",
+      "power": 0.94,
+      "gap": 0
+    },
+    {
+      "kind": "saturn",
+      "x": 0.631,
+      "y": 0.244,
+      "color": "#369dff",
+      "power": 0.94,
+      "gap": 0
+    },
+    {
+      "kind": "ring",
+      "x": 0.762,
+      "y": 0.288,
+      "color": "#369dff",
+      "power": 0.94,
+      "gap": 0
+    },
+    {
+      "kind": "ring",
+      "x": 0.893,
+      "y": 0.36,
+      "color": "#369dff",
+      "power": 0.94,
+      "gap": 0
+    },
+    {
+      "kind": "peony",
+      "x": 0.145,
+      "y": 0.23,
+      "color": "#20e9b2",
+      "power": 1.16,
+      "gap": 3.3
+    },
+    {
+      "kind": "peony",
+      "x": 0.323,
+      "y": 0.358,
+      "color": "#20e9b2",
+      "power": 1.16,
+      "gap": 0
+    },
+    {
+      "kind": "peony",
+      "x": 0.5,
+      "y": 0.4,
+      "color": "#20e9b2",
+      "power": 1.16,
+      "gap": 0
+    },
+    {
+      "kind": "peony",
+      "x": 0.677,
+      "y": 0.358,
+      "color": "#20e9b2",
+      "power": 1.16,
+      "gap": 0
+    },
+    {
+      "kind": "peony",
+      "x": 0.855,
+      "y": 0.23,
+      "color": "#20e9b2",
+      "power": 1.16,
+      "gap": 0
+    },
+    {
+      "kind": "waterburst",
+      "x": 0.145,
+      "y": 0.39,
+      "color": "#369dff",
+      "power": 0.92,
+      "gap": 6.27
+    },
+    {
+      "kind": "waterburst",
+      "x": 0.323,
+      "y": 0.39,
+      "color": "#369dff",
+      "power": 0.92,
+      "gap": 0
+    },
+    {
+      "kind": "waterburst",
+      "x": 0.5,
+      "y": 0.39,
+      "color": "#369dff",
+      "power": 0.92,
+      "gap": 0
+    },
+    {
+      "kind": "waterburst",
+      "x": 0.677,
+      "y": 0.39,
+      "color": "#369dff",
+      "power": 0.92,
+      "gap": 0
+    },
+    {
+      "kind": "waterburst",
+      "x": 0.855,
+      "y": 0.39,
+      "color": "#369dff",
+      "power": 0.92,
+      "gap": 0
+    },
+    {
+      "kind": "cross",
+      "x": 0.145,
+      "y": 0.305,
+      "color": "#369dff",
+      "power": 1.17,
+      "gap": 0.03
+    },
+    {
+      "kind": "willow",
+      "x": 0.323,
+      "y": 0.226,
+      "color": "#962eff",
+      "power": 1.17,
+      "gap": 0
+    },
+    {
+      "kind": "saturn",
+      "x": 0.5,
+      "y": 0.2,
+      "color": "#369dff",
+      "power": 1.17,
+      "gap": 0
+    },
+    {
+      "kind": "willow",
+      "x": 0.677,
+      "y": 0.226,
+      "color": "#962eff",
+      "power": 1.17,
+      "gap": 0
+    },
+    {
+      "kind": "cross",
+      "x": 0.855,
+      "y": 0.305,
+      "color": "#369dff",
+      "power": 1.17,
+      "gap": 0
+    },
+    {
+      "kind": "fan",
+      "x": 0.215,
+      "y": 0.38,
+      "color": "#20e9b2",
+      "gap": 3.07
+    },
+    {
+      "kind": "fan",
+      "x": 0.785,
+      "y": 0.38,
+      "color": "#20e9b2",
+      "gap": 0
+    },
+    {
+      "kind": "ring",
+      "x": 0.5,
+      "y": 0.4,
+      "color": "#962eff",
+      "power": 1.04,
+      "gap": 0.33
+    },
+    {
+      "kind": "ring",
+      "x": 0.323,
+      "y": 0.37,
+      "color": "#962eff",
+      "power": 1.04,
+      "gap": 0.32
+    },
+    {
+      "kind": "ring",
+      "x": 0.677,
+      "y": 0.37,
+      "color": "#962eff",
+      "power": 1.04,
+      "gap": 0
+    },
+    {
+      "kind": "ring",
+      "x": 0.145,
+      "y": 0.28,
+      "color": "#962eff",
+      "power": 1.04,
+      "gap": 0.32
+    },
+    {
+      "kind": "ring",
+      "x": 0.855,
+      "y": 0.28,
+      "color": "#962eff",
+      "power": 1.04,
+      "gap": 0
+    },
+    {
+      "kind": "peony",
+      "x": 0.145,
+      "y": 0.35,
+      "color": "#20e9b2",
+      "power": 1.13,
+      "gap": 3.16
+    },
+    {
+      "kind": "peony",
+      "x": 0.323,
+      "y": 0.275,
+      "color": "#20e9b2",
+      "power": 1.13,
+      "gap": 0
+    },
+    {
+      "kind": "peony",
+      "x": 0.5,
+      "y": 0.25,
+      "color": "#20e9b2",
+      "power": 1.13,
+      "gap": 0
+    },
+    {
+      "kind": "peony",
+      "x": 0.677,
+      "y": 0.275,
+      "color": "#20e9b2",
+      "power": 1.13,
+      "gap": 0
+    },
+    {
+      "kind": "peony",
+      "x": 0.855,
+      "y": 0.35,
+      "color": "#20e9b2",
+      "power": 1.13,
+      "gap": 0
+    },
+    {
+      "kind": "heart",
+      "x": 0.215,
+      "y": 0.31,
+      "color": "#962eff",
+      "power": 1.22,
+      "gap": 4
+    },
+    {
+      "kind": "heart",
+      "x": 0.5,
+      "y": 0.24,
+      "color": "#962eff",
+      "power": 1.22,
+      "gap": 0
+    },
+    {
+      "kind": "heart",
+      "x": 0.785,
+      "y": 0.31,
+      "color": "#962eff",
+      "power": 1.22,
+      "gap": 0
+    },
+    {
+      "kind": "waterburst",
+      "x": 0.145,
+      "y": 0.39,
+      "color": "#369dff",
+      "power": 0.91,
+      "gap": 3.07
+    },
+    {
+      "kind": "waterburst",
+      "x": 0.323,
+      "y": 0.39,
+      "color": "#369dff",
+      "power": 0.91,
+      "gap": 0
+    },
+    {
+      "kind": "waterburst",
+      "x": 0.5,
+      "y": 0.39,
+      "color": "#369dff",
+      "power": 0.91,
+      "gap": 0
+    },
+    {
+      "kind": "waterburst",
+      "x": 0.677,
+      "y": 0.39,
+      "color": "#369dff",
+      "power": 0.91,
+      "gap": 0
+    },
+    {
+      "kind": "waterburst",
+      "x": 0.855,
+      "y": 0.39,
+      "color": "#369dff",
+      "power": 0.91,
+      "gap": 0
+    },
+    {
+      "kind": "peony",
+      "x": 0.145,
+      "y": 0.25,
+      "color": "#20e9b2",
+      "power": 1.23,
+      "gap": 0.53
+    },
+    {
+      "kind": "peony",
+      "x": 0.382,
+      "y": 0.321,
+      "color": "#20e9b2",
+      "power": 1.23,
+      "gap": 0
+    },
+    {
+      "kind": "peony",
+      "x": 0.618,
+      "y": 0.321,
+      "color": "#20e9b2",
+      "power": 1.23,
+      "gap": 0
+    },
+    {
+      "kind": "peony",
+      "x": 0.855,
+      "y": 0.25,
+      "color": "#20e9b2",
+      "power": 1.23,
+      "gap": 0
+    },
+    {
+      "kind": "chrysanthemum",
+      "x": 0.215,
+      "y": 0.25,
+      "color": "#962eff",
+      "power": 1.24,
+      "gap": 2.7
+    },
+    {
+      "kind": "saturn",
+      "x": 0.5,
+      "y": 0.21,
+      "color": "#962eff",
+      "power": 1.24,
+      "gap": 0
+    },
+    {
+      "kind": "chrysanthemum",
+      "x": 0.785,
+      "y": 0.25,
+      "color": "#962eff",
+      "power": 1.24,
+      "gap": 0
+    },
+    {
+      "kind": "chrysanthemum",
+      "x": 0.145,
+      "y": 0.365,
+      "color": "#369dff",
+      "power": 1.18,
+      "gap": 2.9
+    },
+    {
+      "kind": "chrysanthemum",
+      "x": 0.323,
+      "y": 0.253,
+      "color": "#369dff",
+      "power": 1.18,
+      "gap": 0
+    },
+    {
+      "kind": "chrysanthemum",
+      "x": 0.5,
+      "y": 0.215,
+      "color": "#369dff",
+      "power": 1.18,
+      "gap": 0
+    },
+    {
+      "kind": "chrysanthemum",
+      "x": 0.677,
+      "y": 0.253,
+      "color": "#369dff",
+      "power": 1.18,
+      "gap": 0
+    },
+    {
+      "kind": "chrysanthemum",
+      "x": 0.855,
+      "y": 0.365,
+      "color": "#369dff",
+      "power": 1.18,
+      "gap": 0
+    },
+    {
+      "kind": "bees",
+      "x": 0.145,
+      "y": 0.245,
+      "color": "#962eff",
+      "power": 1.12,
+      "gap": 2.8
+    },
+    {
+      "kind": "mille",
+      "x": 0.323,
+      "y": 0.339,
+      "color": "#962eff",
+      "power": 1.12,
+      "gap": 0
+    },
+    {
+      "kind": "bees",
+      "x": 0.5,
+      "y": 0.37,
+      "color": "#962eff",
+      "power": 1.12,
+      "gap": 0
+    },
+    {
+      "kind": "mille",
+      "x": 0.677,
+      "y": 0.339,
+      "color": "#962eff",
+      "power": 1.12,
+      "gap": 0
+    },
+    {
+      "kind": "bees",
+      "x": 0.855,
+      "y": 0.245,
+      "color": "#962eff",
+      "power": 1.12,
+      "gap": 0
+    },
+    {
+      "kind": "fan",
+      "x": 0.215,
+      "y": 0.36,
+      "color": "#20e9b2",
+      "gap": 0.27
+    },
+    {
+      "kind": "fan",
+      "x": 0.785,
+      "y": 0.36,
+      "color": "#20e9b2",
+      "gap": 0
+    },
+    {
+      "kind": "saturn",
+      "x": 0.215,
+      "y": 0.275,
+      "color": "#369dff",
+      "power": 1.18,
+      "gap": 3.03
+    },
+    {
+      "kind": "saturn",
+      "x": 0.5,
+      "y": 0.225,
+      "color": "#369dff",
+      "power": 1.18,
+      "gap": 0
+    },
+    {
+      "kind": "saturn",
+      "x": 0.785,
+      "y": 0.275,
+      "color": "#369dff",
+      "power": 1.18,
+      "gap": 0
+    },
+    {
+      "kind": "willow",
+      "x": 0.215,
+      "y": 0.255,
+      "color": "#369dff",
+      "power": 1.21,
+      "gap": 6.5
+    },
+    {
+      "kind": "willow",
+      "x": 0.5,
+      "y": 0.22,
+      "color": "#369dff",
+      "power": 1.21,
+      "gap": 0
+    },
+    {
+      "kind": "willow",
+      "x": 0.785,
+      "y": 0.255,
+      "color": "#369dff",
+      "power": 1.21,
+      "gap": 0
+    },
+    {
+      "kind": "waterburst",
+      "x": 0.5,
+      "y": 0.4,
+      "color": "#20e9b2",
+      "power": 0.82,
+      "gap": 0.07
+    },
+    {
+      "kind": "waterburst",
+      "x": 0.369,
+      "y": 0.4,
+      "color": "#20e9b2",
+      "power": 0.82,
+      "gap": 0.33
+    },
+    {
+      "kind": "waterburst",
+      "x": 0.631,
+      "y": 0.4,
+      "color": "#20e9b2",
+      "power": 0.82,
+      "gap": 0
+    },
+    {
+      "kind": "waterburst",
+      "x": 0.238,
+      "y": 0.4,
+      "color": "#20e9b2",
+      "power": 0.82,
+      "gap": 0.34
+    },
+    {
+      "kind": "waterburst",
+      "x": 0.762,
+      "y": 0.4,
+      "color": "#20e9b2",
+      "power": 0.82,
+      "gap": 0
+    },
+    {
+      "kind": "waterburst",
+      "x": 0.107,
+      "y": 0.4,
+      "color": "#20e9b2",
+      "power": 0.82,
+      "gap": 0.33
+    },
+    {
+      "kind": "waterburst",
+      "x": 0.893,
+      "y": 0.4,
+      "color": "#20e9b2",
+      "power": 0.82,
+      "gap": 0
+    },
+    {
+      "kind": "peony",
+      "x": 0.145,
+      "y": 0.3,
+      "color": "#962eff",
+      "power": 1.15,
+      "gap": 1.33
+    },
+    {
+      "kind": "peony",
+      "x": 0.323,
+      "y": 0.367,
+      "color": "#962eff",
+      "power": 1.15,
+      "gap": 0
+    },
+    {
+      "kind": "peony",
+      "x": 0.5,
+      "y": 0.39,
+      "color": "#962eff",
+      "power": 1.15,
+      "gap": 0
+    },
+    {
+      "kind": "peony",
+      "x": 0.677,
+      "y": 0.367,
+      "color": "#962eff",
+      "power": 1.15,
+      "gap": 0
+    },
+    {
+      "kind": "peony",
+      "x": 0.855,
+      "y": 0.3,
+      "color": "#962eff",
+      "power": 1.15,
+      "gap": 0
+    },
+    {
+      "kind": "ring",
+      "x": 0.145,
+      "y": 0.33,
+      "color": "#369dff",
+      "power": 1.05,
+      "gap": 4
+    },
+    {
+      "kind": "ring",
+      "x": 0.382,
+      "y": 0.241,
+      "color": "#369dff",
+      "power": 1.05,
+      "gap": 0
+    },
+    {
+      "kind": "ring",
+      "x": 0.618,
+      "y": 0.241,
+      "color": "#369dff",
+      "power": 1.05,
+      "gap": 0
+    },
+    {
+      "kind": "ring",
+      "x": 0.855,
+      "y": 0.33,
+      "color": "#369dff",
+      "power": 1.05,
+      "gap": 0
+    },
+    {
+      "kind": "saturn",
+      "x": 0.215,
+      "y": 0.295,
+      "color": "#20e9b2",
+      "power": 1.13,
+      "gap": 4.9
+    },
+    {
+      "kind": "saturn",
+      "x": 0.5,
+      "y": 0.26,
+      "color": "#20e9b2",
+      "power": 1.13,
+      "gap": 0
+    },
+    {
+      "kind": "saturn",
+      "x": 0.785,
+      "y": 0.295,
+      "color": "#20e9b2",
+      "power": 1.13,
+      "gap": 0
+    },
+    {
+      "kind": "fan",
+      "x": 0.145,
+      "y": 0.395,
+      "color": "#369dff",
+      "power": 0.9,
+      "gap": 3.07
+    },
+    {
+      "kind": "fan",
+      "x": 0.323,
+      "y": 0.395,
+      "color": "#369dff",
+      "power": 0.9,
+      "gap": 0
+    },
+    {
+      "kind": "fan",
+      "x": 0.5,
+      "y": 0.395,
+      "color": "#369dff",
+      "power": 0.9,
+      "gap": 0
+    },
+    {
+      "kind": "fan",
+      "x": 0.677,
+      "y": 0.395,
+      "color": "#369dff",
+      "power": 0.9,
+      "gap": 0
+    },
+    {
+      "kind": "fan",
+      "x": 0.855,
+      "y": 0.395,
+      "color": "#369dff",
+      "power": 0.9,
+      "gap": 0
+    },
+    {
+      "kind": "cross",
+      "x": 0.145,
+      "y": 0.23,
+      "color": "#962eff",
+      "power": 1.22,
+      "gap": 0.03
+    },
+    {
+      "kind": "cross",
+      "x": 0.382,
+      "y": 0.346,
+      "color": "#962eff",
+      "power": 1.22,
+      "gap": 0
+    },
+    {
+      "kind": "cross",
+      "x": 0.618,
+      "y": 0.346,
+      "color": "#962eff",
+      "power": 1.22,
+      "gap": 0
+    },
+    {
+      "kind": "cross",
+      "x": 0.855,
+      "y": 0.23,
+      "color": "#962eff",
+      "power": 1.22,
+      "gap": 0
+    },
+    {
+      "kind": "mille",
+      "x": 0.215,
+      "y": 0.265,
+      "color": "#369dff",
+      "power": 1.17,
+      "gap": 3.1
+    },
+    {
+      "kind": "mille",
+      "x": 0.5,
+      "y": 0.22,
+      "color": "#369dff",
+      "power": 1.17,
+      "gap": 0
+    },
+    {
+      "kind": "mille",
+      "x": 0.785,
+      "y": 0.265,
+      "color": "#369dff",
+      "power": 1.17,
+      "gap": 0
+    },
+    {
+      "kind": "peony",
+      "x": 0.107,
+      "y": 0.395,
+      "color": "#20e9b2",
+      "power": 1.15,
+      "gap": 3.2
+    },
+    {
+      "kind": "peony",
+      "x": 0.238,
+      "y": 0.298,
+      "color": "#20e9b2",
+      "power": 1.15,
+      "gap": 0
+    },
+    {
+      "kind": "peony",
+      "x": 0.369,
+      "y": 0.239,
+      "color": "#20e9b2",
+      "power": 1.15,
+      "gap": 0
+    },
+    {
+      "kind": "peony",
+      "x": 0.5,
+      "y": 0.22,
+      "color": "#20e9b2",
+      "power": 1.15,
+      "gap": 0
+    },
+    {
+      "kind": "peony",
+      "x": 0.631,
+      "y": 0.239,
+      "color": "#20e9b2",
+      "power": 1.15,
+      "gap": 0
+    },
+    {
+      "kind": "peony",
+      "x": 0.762,
+      "y": 0.298,
+      "color": "#20e9b2",
+      "power": 1.15,
+      "gap": 0
+    },
+    {
+      "kind": "peony",
+      "x": 0.893,
+      "y": 0.395,
+      "color": "#20e9b2",
+      "power": 1.15,
+      "gap": 0
+    },
+    {
+      "kind": "chrysanthemum",
+      "x": 0.145,
+      "y": 0.23,
+      "color": "#369dff",
+      "power": 1.1,
+      "gap": 3
+    },
+    {
+      "kind": "chrysanthemum",
+      "x": 0.323,
+      "y": 0.313,
+      "color": "#369dff",
+      "power": 1.1,
+      "gap": 0
+    },
+    {
+      "kind": "chrysanthemum",
+      "x": 0.5,
+      "y": 0.34,
+      "color": "#369dff",
+      "power": 1.1,
+      "gap": 0
+    },
+    {
+      "kind": "chrysanthemum",
+      "x": 0.677,
+      "y": 0.313,
+      "color": "#369dff",
+      "power": 1.1,
+      "gap": 0
+    },
+    {
+      "kind": "chrysanthemum",
+      "x": 0.855,
+      "y": 0.23,
+      "color": "#369dff",
+      "power": 1.1,
+      "gap": 0
+    },
+    {
+      "kind": "peony",
+      "x": 0.215,
+      "y": 0.27,
+      "color": "#20e9b2",
+      "power": 1.19,
+      "gap": 6.9
+    },
+    {
+      "kind": "peony",
+      "x": 0.5,
+      "y": 0.24,
+      "color": "#20e9b2",
+      "power": 1.19,
+      "gap": 0
+    },
+    {
+      "kind": "peony",
+      "x": 0.785,
+      "y": 0.27,
+      "color": "#20e9b2",
+      "power": 1.19,
+      "gap": 0
+    },
+    {
+      "kind": "waterburst",
+      "x": 0.107,
+      "y": 0.4,
+      "color": "#962eff",
+      "power": 0.92,
+      "gap": 0.27
+    },
+    {
+      "kind": "waterburst",
+      "x": 0.238,
+      "y": 0.4,
+      "color": "#962eff",
+      "power": 0.92,
+      "gap": 0
+    },
+    {
+      "kind": "waterburst",
+      "x": 0.369,
+      "y": 0.4,
+      "color": "#962eff",
+      "power": 0.92,
+      "gap": 0
+    },
+    {
+      "kind": "waterburst",
+      "x": 0.5,
+      "y": 0.4,
+      "color": "#962eff",
+      "power": 0.92,
+      "gap": 0
+    },
+    {
+      "kind": "waterburst",
+      "x": 0.631,
+      "y": 0.4,
+      "color": "#962eff",
+      "power": 0.92,
+      "gap": 0
+    },
+    {
+      "kind": "waterburst",
+      "x": 0.762,
+      "y": 0.4,
+      "color": "#962eff",
+      "power": 0.92,
+      "gap": 0
+    },
+    {
+      "kind": "waterburst",
+      "x": 0.893,
+      "y": 0.4,
+      "color": "#962eff",
+      "power": 0.92,
+      "gap": 0
+    },
+    {
+      "kind": "heart",
+      "x": 0.215,
+      "y": 0.26,
+      "color": "#369dff",
+      "power": 1.26,
+      "gap": 2.53
+    },
+    {
+      "kind": "heart",
+      "x": 0.5,
+      "y": 0.215,
+      "color": "#369dff",
+      "power": 1.26,
+      "gap": 0
+    },
+    {
+      "kind": "heart",
+      "x": 0.785,
+      "y": 0.26,
+      "color": "#369dff",
+      "power": 1.26,
+      "gap": 0
+    },
+    {
+      "kind": "ring",
+      "x": 0.145,
+      "y": 0.25,
+      "color": "#20e9b2",
+      "power": 1.11,
+      "gap": 2
+    },
+    {
+      "kind": "peony",
+      "x": 0.323,
+      "y": 0.363,
+      "color": "#20e9b2",
+      "power": 1.11,
+      "gap": 0
+    },
+    {
+      "kind": "ring",
+      "x": 0.5,
+      "y": 0.4,
+      "color": "#20e9b2",
+      "power": 1.11,
+      "gap": 0
+    },
+    {
+      "kind": "peony",
+      "x": 0.677,
+      "y": 0.363,
+      "color": "#20e9b2",
+      "power": 1.11,
+      "gap": 0
+    },
+    {
+      "kind": "ring",
+      "x": 0.855,
+      "y": 0.25,
+      "color": "#20e9b2",
+      "power": 1.11,
+      "gap": 0
+    },
+    {
+      "kind": "chrysanthemum",
+      "x": 0.215,
+      "y": 0.255,
+      "color": "#962eff",
+      "power": 1.23,
+      "gap": 6.2
+    },
+    {
+      "kind": "chrysanthemum",
+      "x": 0.5,
+      "y": 0.21,
+      "color": "#962eff",
+      "power": 1.23,
+      "gap": 0
+    },
+    {
+      "kind": "chrysanthemum",
+      "x": 0.785,
+      "y": 0.255,
+      "color": "#962eff",
+      "power": 1.23,
+      "gap": 0
+    },
+    {
+      "kind": "fan",
+      "x": 0.215,
+      "y": 0.39,
+      "color": "#962eff",
+      "gap": 0.47
+    },
+    {
+      "kind": "fan",
+      "x": 0.785,
+      "y": 0.39,
+      "color": "#962eff",
+      "gap": 0
+    },
+    {
+      "kind": "peony",
+      "x": 0.145,
+      "y": 0.315,
+      "color": "#369dff",
+      "power": 1.2,
+      "gap": 2.53
+    },
+    {
+      "kind": "peony",
+      "x": 0.323,
+      "y": 0.289,
+      "color": "#369dff",
+      "power": 1.2,
+      "gap": 0
+    },
+    {
+      "kind": "peony",
+      "x": 0.5,
+      "y": 0.28,
+      "color": "#369dff",
+      "power": 1.2,
+      "gap": 0
+    },
+    {
+      "kind": "peony",
+      "x": 0.677,
+      "y": 0.289,
+      "color": "#369dff",
+      "power": 1.2,
+      "gap": 0
+    },
+    {
+      "kind": "peony",
+      "x": 0.855,
+      "y": 0.315,
+      "color": "#369dff",
+      "power": 1.2,
+      "gap": 0
+    },
+    {
+      "kind": "waterburst",
+      "x": 0.145,
+      "y": 0.36,
+      "color": "#20e9b2",
+      "power": 0.95,
+      "gap": 5.37
+    },
+    {
+      "kind": "waterburst",
+      "x": 0.323,
+      "y": 0.36,
+      "color": "#20e9b2",
+      "power": 0.95,
+      "gap": 0
+    },
+    {
+      "kind": "waterburst",
+      "x": 0.5,
+      "y": 0.36,
+      "color": "#20e9b2",
+      "power": 0.95,
+      "gap": 0
+    },
+    {
+      "kind": "waterburst",
+      "x": 0.677,
+      "y": 0.36,
+      "color": "#20e9b2",
+      "power": 0.95,
+      "gap": 0
+    },
+    {
+      "kind": "waterburst",
+      "x": 0.855,
+      "y": 0.36,
+      "color": "#20e9b2",
+      "power": 0.95,
+      "gap": 0
+    },
+    {
+      "kind": "cross",
+      "x": 0.107,
+      "y": 0.36,
+      "color": "#ff285d",
+      "power": 1.13,
+      "gap": 1.43
+    },
+    {
+      "kind": "cross",
+      "x": 0.238,
+      "y": 0.288,
+      "color": "#ff285d",
+      "power": 1.13,
+      "gap": 0
+    },
+    {
+      "kind": "chrysanthemum",
+      "x": 0.369,
+      "y": 0.244,
+      "color": "#ff285d",
+      "power": 1.13,
+      "gap": 0
+    },
+    {
+      "kind": "chrysanthemum",
+      "x": 0.5,
+      "y": 0.23,
+      "color": "#ff285d",
+      "power": 1.13,
+      "gap": 0
+    },
+    {
+      "kind": "chrysanthemum",
+      "x": 0.631,
+      "y": 0.244,
+      "color": "#ff285d",
+      "power": 1.13,
+      "gap": 0
+    },
+    {
+      "kind": "cross",
+      "x": 0.762,
+      "y": 0.288,
+      "color": "#ff285d",
+      "power": 1.13,
+      "gap": 0
+    },
+    {
+      "kind": "cross",
+      "x": 0.893,
+      "y": 0.36,
+      "color": "#ff285d",
+      "power": 1.13,
+      "gap": 0
+    },
+    {
+      "kind": "peony",
+      "x": 0.145,
+      "y": 0.23,
+      "color": "#ff9426",
+      "power": 1.16,
+      "gap": 3.3
+    },
+    {
+      "kind": "peony",
+      "x": 0.323,
+      "y": 0.358,
+      "color": "#ff9426",
+      "power": 1.16,
+      "gap": 0
+    },
+    {
+      "kind": "peony",
+      "x": 0.5,
+      "y": 0.4,
+      "color": "#ff9426",
+      "power": 1.16,
+      "gap": 0
+    },
+    {
+      "kind": "peony",
+      "x": 0.677,
+      "y": 0.358,
+      "color": "#ff9426",
+      "power": 1.16,
+      "gap": 0
+    },
+    {
+      "kind": "peony",
+      "x": 0.855,
+      "y": 0.23,
+      "color": "#ff9426",
+      "power": 1.16,
+      "gap": 0
+    },
+    {
+      "kind": "fan",
+      "x": 0.145,
+      "y": 0.39,
+      "color": "#ff285d",
+      "power": 0.92,
+      "gap": 6.27
+    },
+    {
+      "kind": "fan",
+      "x": 0.323,
+      "y": 0.39,
+      "color": "#ff285d",
+      "power": 0.92,
+      "gap": 0
+    },
+    {
+      "kind": "fan",
+      "x": 0.5,
+      "y": 0.39,
+      "color": "#ff285d",
+      "power": 0.92,
+      "gap": 0
+    },
+    {
+      "kind": "fan",
+      "x": 0.677,
+      "y": 0.39,
+      "color": "#ff285d",
+      "power": 0.92,
+      "gap": 0
+    },
+    {
+      "kind": "fan",
+      "x": 0.855,
+      "y": 0.39,
+      "color": "#ff285d",
+      "power": 0.92,
+      "gap": 0
+    },
+    {
+      "kind": "chrysanthemum",
+      "x": 0.145,
+      "y": 0.305,
+      "color": "#ff285d",
+      "power": 1.17,
+      "gap": 0.03
+    },
+    {
+      "kind": "willow",
+      "x": 0.323,
+      "y": 0.226,
+      "color": "#b5dfff",
+      "power": 1.17,
+      "gap": 0
+    },
+    {
+      "kind": "heart",
+      "x": 0.5,
+      "y": 0.2,
+      "color": "#ff285d",
+      "power": 1.17,
+      "gap": 0
+    },
+    {
+      "kind": "willow",
+      "x": 0.677,
+      "y": 0.226,
+      "color": "#b5dfff",
+      "power": 1.17,
+      "gap": 0
+    },
+    {
+      "kind": "chrysanthemum",
+      "x": 0.855,
+      "y": 0.305,
+      "color": "#ff285d",
+      "power": 1.17,
+      "gap": 0
+    },
+    {
+      "kind": "fan",
+      "x": 0.215,
+      "y": 0.38,
+      "color": "#ff9426",
+      "gap": 3.07
+    },
+    {
+      "kind": "fan",
+      "x": 0.785,
+      "y": 0.38,
+      "color": "#ff9426",
+      "gap": 0
+    },
+    {
+      "kind": "ring",
+      "x": 0.5,
+      "y": 0.4,
+      "color": "#b5dfff",
+      "power": 1.04,
+      "gap": 0.33
+    },
+    {
+      "kind": "ring",
+      "x": 0.323,
+      "y": 0.37,
+      "color": "#b5dfff",
+      "power": 1.04,
+      "gap": 0.32
+    },
+    {
+      "kind": "ring",
+      "x": 0.677,
+      "y": 0.37,
+      "color": "#b5dfff",
+      "power": 1.04,
+      "gap": 0
+    },
+    {
+      "kind": "ring",
+      "x": 0.145,
+      "y": 0.28,
+      "color": "#b5dfff",
+      "power": 1.04,
+      "gap": 0.32
+    },
+    {
+      "kind": "ring",
+      "x": 0.855,
+      "y": 0.28,
+      "color": "#b5dfff",
+      "power": 1.04,
+      "gap": 0
+    },
+    {
+      "kind": "heart",
+      "x": 0.145,
+      "y": 0.35,
+      "color": "#ff9426",
+      "power": 1.13,
+      "gap": 3.16
+    },
+    {
+      "kind": "heart",
+      "x": 0.323,
+      "y": 0.275,
+      "color": "#ff9426",
+      "power": 1.13,
+      "gap": 0
+    },
+    {
+      "kind": "heart",
+      "x": 0.5,
+      "y": 0.25,
+      "color": "#ff9426",
+      "power": 1.13,
+      "gap": 0
+    },
+    {
+      "kind": "heart",
+      "x": 0.677,
+      "y": 0.275,
+      "color": "#ff9426",
+      "power": 1.13,
+      "gap": 0
+    },
+    {
+      "kind": "heart",
+      "x": 0.855,
+      "y": 0.35,
+      "color": "#ff9426",
+      "power": 1.13,
+      "gap": 0
+    },
+    {
+      "kind": "mille",
+      "x": 0.215,
+      "y": 0.31,
+      "color": "#b5dfff",
+      "power": 1.22,
+      "gap": 4
+    },
+    {
+      "kind": "mille",
+      "x": 0.5,
+      "y": 0.24,
+      "color": "#b5dfff",
+      "power": 1.22,
+      "gap": 0
+    },
+    {
+      "kind": "mille",
+      "x": 0.785,
+      "y": 0.31,
+      "color": "#b5dfff",
+      "power": 1.22,
+      "gap": 0
+    },
+    {
+      "kind": "waterburst",
+      "x": 0.145,
+      "y": 0.39,
+      "color": "#ff285d",
+      "power": 0.91,
+      "gap": 3.07
+    },
+    {
+      "kind": "waterburst",
+      "x": 0.323,
+      "y": 0.39,
+      "color": "#ff285d",
+      "power": 0.91,
+      "gap": 0
+    },
+    {
+      "kind": "waterburst",
+      "x": 0.5,
+      "y": 0.39,
+      "color": "#ff285d",
+      "power": 0.91,
+      "gap": 0
+    },
+    {
+      "kind": "waterburst",
+      "x": 0.677,
+      "y": 0.39,
+      "color": "#ff285d",
+      "power": 0.91,
+      "gap": 0
+    },
+    {
+      "kind": "waterburst",
+      "x": 0.855,
+      "y": 0.39,
+      "color": "#ff285d",
+      "power": 0.91,
+      "gap": 0
+    },
+    {
+      "kind": "peony",
+      "x": 0.145,
+      "y": 0.25,
+      "color": "#ff9426",
+      "power": 1.23,
+      "gap": 0.53
+    },
+    {
+      "kind": "peony",
+      "x": 0.382,
+      "y": 0.321,
+      "color": "#ff9426",
+      "power": 1.23,
+      "gap": 0
+    },
+    {
+      "kind": "peony",
+      "x": 0.618,
+      "y": 0.321,
+      "color": "#ff9426",
+      "power": 1.23,
+      "gap": 0
+    },
+    {
+      "kind": "peony",
+      "x": 0.855,
+      "y": 0.25,
+      "color": "#ff9426",
+      "power": 1.23,
+      "gap": 0
+    },
+    {
+      "kind": "cross",
+      "x": 0.215,
+      "y": 0.25,
+      "color": "#b5dfff",
+      "power": 1.24,
+      "gap": 2.7
+    },
+    {
+      "kind": "brocade",
+      "x": 0.5,
+      "y": 0.21,
+      "color": "#b5dfff",
+      "power": 1.24,
+      "gap": 0
+    },
+    {
+      "kind": "cross",
+      "x": 0.785,
+      "y": 0.25,
+      "color": "#b5dfff",
+      "power": 1.24,
+      "gap": 0
+    },
+    {
+      "kind": "chrysanthemum",
+      "x": 0.145,
+      "y": 0.365,
+      "color": "#ff285d",
+      "power": 1.18,
+      "gap": 2.9
+    },
+    {
+      "kind": "chrysanthemum",
+      "x": 0.323,
+      "y": 0.253,
+      "color": "#ff285d",
+      "power": 1.18,
+      "gap": 0
+    },
+    {
+      "kind": "chrysanthemum",
+      "x": 0.5,
+      "y": 0.215,
+      "color": "#ff285d",
+      "power": 1.18,
+      "gap": 0
+    },
+    {
+      "kind": "chrysanthemum",
+      "x": 0.677,
+      "y": 0.253,
+      "color": "#ff285d",
+      "power": 1.18,
+      "gap": 0
+    },
+    {
+      "kind": "chrysanthemum",
+      "x": 0.855,
+      "y": 0.365,
+      "color": "#ff285d",
+      "power": 1.18,
+      "gap": 0
+    },
+    {
+      "kind": "saturn",
+      "x": 0.145,
+      "y": 0.245,
+      "color": "#b5dfff",
+      "power": 1.12,
+      "gap": 2.8
+    },
+    {
+      "kind": "shifting",
+      "x": 0.323,
+      "y": 0.339,
+      "color": "#b5dfff",
+      "power": 1.12,
+      "gap": 0
+    },
+    {
+      "kind": "saturn",
+      "x": 0.5,
+      "y": 0.37,
+      "color": "#b5dfff",
+      "power": 1.12,
+      "gap": 0
+    },
+    {
+      "kind": "shifting",
+      "x": 0.677,
+      "y": 0.339,
+      "color": "#b5dfff",
+      "power": 1.12,
+      "gap": 0
+    },
+    {
+      "kind": "saturn",
+      "x": 0.855,
+      "y": 0.245,
+      "color": "#b5dfff",
+      "power": 1.12,
+      "gap": 0
+    },
+    {
+      "kind": "fan",
+      "x": 0.215,
+      "y": 0.36,
+      "color": "#ff9426",
+      "gap": 0.27
+    },
+    {
+      "kind": "fan",
+      "x": 0.785,
+      "y": 0.36,
+      "color": "#ff9426",
+      "gap": 0
+    },
+    {
+      "kind": "chrysanthemum",
+      "x": 0.215,
+      "y": 0.275,
+      "color": "#ff285d",
+      "power": 1.18,
+      "gap": 3.03
+    },
+    {
+      "kind": "chrysanthemum",
+      "x": 0.5,
+      "y": 0.225,
+      "color": "#ff285d",
+      "power": 1.18,
+      "gap": 0
+    },
+    {
+      "kind": "chrysanthemum",
+      "x": 0.785,
+      "y": 0.275,
+      "color": "#ff285d",
+      "power": 1.18,
+      "gap": 0
+    },
+    {
+      "kind": "brocade",
+      "x": 0.215,
+      "y": 0.255,
+      "color": "#ff285d",
+      "power": 1.21,
+      "gap": 6.5
+    },
+    {
+      "kind": "brocade",
+      "x": 0.5,
+      "y": 0.22,
+      "color": "#ff285d",
+      "power": 1.21,
+      "gap": 0
+    },
+    {
+      "kind": "brocade",
+      "x": 0.785,
+      "y": 0.255,
+      "color": "#ff285d",
+      "power": 1.21,
+      "gap": 0
+    },
+    {
+      "kind": "waterburst",
+      "x": 0.107,
+      "y": 0.4,
+      "color": "#ff9426",
+      "power": 0.82,
+      "gap": 0.07
+    },
+    {
+      "kind": "waterburst",
+      "x": 0.893,
+      "y": 0.4,
+      "color": "#ff9426",
+      "power": 0.82,
+      "gap": 0
+    },
+    {
+      "kind": "waterburst",
+      "x": 0.238,
+      "y": 0.4,
+      "color": "#ff9426",
+      "power": 0.82,
+      "gap": 0.33
+    },
+    {
+      "kind": "waterburst",
+      "x": 0.762,
+      "y": 0.4,
+      "color": "#ff9426",
+      "power": 0.82,
+      "gap": 0
+    },
+    {
+      "kind": "waterburst",
+      "x": 0.369,
+      "y": 0.4,
+      "color": "#ff9426",
+      "power": 0.82,
+      "gap": 0.34
+    },
+    {
+      "kind": "waterburst",
+      "x": 0.631,
+      "y": 0.4,
+      "color": "#ff9426",
+      "power": 0.82,
+      "gap": 0
+    },
+    {
+      "kind": "waterburst",
+      "x": 0.5,
+      "y": 0.4,
+      "color": "#ff9426",
+      "power": 0.82,
+      "gap": 0.33
+    },
+    {
+      "kind": "peony",
+      "x": 0.145,
+      "y": 0.3,
+      "color": "#b5dfff",
+      "power": 1.15,
+      "gap": 1.33
+    },
+    {
+      "kind": "peony",
+      "x": 0.323,
+      "y": 0.367,
+      "color": "#b5dfff",
+      "power": 1.15,
+      "gap": 0
+    },
+    {
+      "kind": "peony",
+      "x": 0.5,
+      "y": 0.39,
+      "color": "#b5dfff",
+      "power": 1.15,
+      "gap": 0
+    },
+    {
+      "kind": "peony",
+      "x": 0.677,
+      "y": 0.367,
+      "color": "#b5dfff",
+      "power": 1.15,
+      "gap": 0
+    },
+    {
+      "kind": "peony",
+      "x": 0.855,
+      "y": 0.3,
+      "color": "#b5dfff",
+      "power": 1.15,
+      "gap": 0
+    },
+    {
+      "kind": "ring",
+      "x": 0.145,
+      "y": 0.33,
+      "color": "#ff285d",
+      "power": 1.05,
+      "gap": 4
+    },
+    {
+      "kind": "ring",
+      "x": 0.382,
+      "y": 0.241,
+      "color": "#ff285d",
+      "power": 1.05,
+      "gap": 0
+    },
+    {
+      "kind": "ring",
+      "x": 0.618,
+      "y": 0.241,
+      "color": "#ff285d",
+      "power": 1.05,
+      "gap": 0
+    },
+    {
+      "kind": "ring",
+      "x": 0.855,
+      "y": 0.33,
+      "color": "#ff285d",
+      "power": 1.05,
+      "gap": 0
+    },
+    {
+      "kind": "heart",
+      "x": 0.215,
+      "y": 0.295,
+      "color": "#ff9426",
+      "power": 1.13,
+      "gap": 4.9
+    },
+    {
+      "kind": "heart",
+      "x": 0.5,
+      "y": 0.26,
+      "color": "#ff9426",
+      "power": 1.13,
+      "gap": 0
+    },
+    {
+      "kind": "heart",
+      "x": 0.785,
+      "y": 0.295,
+      "color": "#ff9426",
+      "power": 1.13,
+      "gap": 0
+    },
+    {
+      "kind": "fan",
+      "x": 0.145,
+      "y": 0.395,
+      "color": "#ff285d",
+      "power": 0.9,
+      "gap": 3.07
+    },
+    {
+      "kind": "fan",
+      "x": 0.323,
+      "y": 0.395,
+      "color": "#ff285d",
+      "power": 0.9,
+      "gap": 0
+    },
+    {
+      "kind": "fan",
+      "x": 0.5,
+      "y": 0.395,
+      "color": "#ff285d",
+      "power": 0.9,
+      "gap": 0
+    },
+    {
+      "kind": "fan",
+      "x": 0.677,
+      "y": 0.395,
+      "color": "#ff285d",
+      "power": 0.9,
+      "gap": 0
+    },
+    {
+      "kind": "fan",
+      "x": 0.855,
+      "y": 0.395,
+      "color": "#ff285d",
+      "power": 0.9,
+      "gap": 0
+    },
+    {
+      "kind": "cross",
+      "x": 0.145,
+      "y": 0.23,
+      "color": "#b5dfff",
+      "power": 1.22,
+      "gap": 0.03
+    },
+    {
+      "kind": "cross",
+      "x": 0.382,
+      "y": 0.346,
+      "color": "#b5dfff",
+      "power": 1.22,
+      "gap": 0
+    },
+    {
+      "kind": "cross",
+      "x": 0.618,
+      "y": 0.346,
+      "color": "#b5dfff",
+      "power": 1.22,
+      "gap": 0
+    },
+    {
+      "kind": "cross",
+      "x": 0.855,
+      "y": 0.23,
+      "color": "#b5dfff",
+      "power": 1.22,
+      "gap": 0
+    },
+    {
+      "kind": "shifting",
+      "x": 0.215,
+      "y": 0.265,
+      "color": "#ff285d",
+      "power": 1.17,
+      "gap": 3.1
+    },
+    {
+      "kind": "shifting",
+      "x": 0.5,
+      "y": 0.22,
+      "color": "#ff285d",
+      "power": 1.17,
+      "gap": 0
+    },
+    {
+      "kind": "shifting",
+      "x": 0.785,
+      "y": 0.265,
+      "color": "#ff285d",
+      "power": 1.17,
+      "gap": 0
+    },
+    {
+      "kind": "peony",
+      "x": 0.107,
+      "y": 0.395,
+      "color": "#ff9426",
+      "power": 1.15,
+      "gap": 3.2
+    },
+    {
+      "kind": "peony",
+      "x": 0.238,
+      "y": 0.298,
+      "color": "#ff9426",
+      "power": 1.15,
+      "gap": 0
+    },
+    {
+      "kind": "peony",
+      "x": 0.369,
+      "y": 0.239,
+      "color": "#ff9426",
+      "power": 1.15,
+      "gap": 0
+    },
+    {
+      "kind": "peony",
+      "x": 0.5,
+      "y": 0.22,
+      "color": "#ff9426",
+      "power": 1.15,
+      "gap": 0
+    },
+    {
+      "kind": "peony",
+      "x": 0.631,
+      "y": 0.239,
+      "color": "#ff9426",
+      "power": 1.15,
+      "gap": 0
+    },
+    {
+      "kind": "peony",
+      "x": 0.762,
+      "y": 0.298,
+      "color": "#ff9426",
+      "power": 1.15,
+      "gap": 0
+    },
+    {
+      "kind": "peony",
+      "x": 0.893,
+      "y": 0.395,
+      "color": "#ff9426",
+      "power": 1.15,
+      "gap": 0
+    },
+    {
+      "kind": "shifting",
+      "x": 0.145,
+      "y": 0.23,
+      "color": "#ff285d",
+      "power": 1.1,
+      "gap": 3
+    },
+    {
+      "kind": "shifting",
+      "x": 0.323,
+      "y": 0.313,
+      "color": "#ff285d",
+      "power": 1.1,
+      "gap": 0
+    },
+    {
+      "kind": "shifting",
+      "x": 0.5,
+      "y": 0.34,
+      "color": "#ff285d",
+      "power": 1.1,
+      "gap": 0
+    },
+    {
+      "kind": "shifting",
+      "x": 0.677,
+      "y": 0.313,
+      "color": "#ff285d",
+      "power": 1.1,
+      "gap": 0
+    },
+    {
+      "kind": "shifting",
+      "x": 0.855,
+      "y": 0.23,
+      "color": "#ff285d",
+      "power": 1.1,
+      "gap": 0
+    },
+    {
+      "kind": "ring",
+      "x": 0.215,
+      "y": 0.27,
+      "color": "#ff9426",
+      "power": 1.19,
+      "gap": 6.9
+    },
+    {
+      "kind": "ring",
+      "x": 0.5,
+      "y": 0.24,
+      "color": "#ff9426",
+      "power": 1.19,
+      "gap": 0
+    },
+    {
+      "kind": "ring",
+      "x": 0.785,
+      "y": 0.27,
+      "color": "#ff9426",
+      "power": 1.19,
+      "gap": 0
+    },
+    {
+      "kind": "waterburst",
+      "x": 0.107,
+      "y": 0.4,
+      "color": "#b5dfff",
+      "power": 0.92,
+      "gap": 0.27
+    },
+    {
+      "kind": "waterburst",
+      "x": 0.238,
+      "y": 0.4,
+      "color": "#b5dfff",
+      "power": 0.92,
+      "gap": 0
+    },
+    {
+      "kind": "waterburst",
+      "x": 0.369,
+      "y": 0.4,
+      "color": "#b5dfff",
+      "power": 0.92,
+      "gap": 0
+    },
+    {
+      "kind": "waterburst",
+      "x": 0.5,
+      "y": 0.4,
+      "color": "#b5dfff",
+      "power": 0.92,
+      "gap": 0
+    },
+    {
+      "kind": "waterburst",
+      "x": 0.631,
+      "y": 0.4,
+      "color": "#b5dfff",
+      "power": 0.92,
+      "gap": 0
+    },
+    {
+      "kind": "waterburst",
+      "x": 0.762,
+      "y": 0.4,
+      "color": "#b5dfff",
+      "power": 0.92,
+      "gap": 0
+    },
+    {
+      "kind": "waterburst",
+      "x": 0.893,
+      "y": 0.4,
+      "color": "#b5dfff",
+      "power": 0.92,
+      "gap": 0
+    },
+    {
+      "kind": "willow",
+      "x": 0.215,
+      "y": 0.26,
+      "color": "#ff285d",
+      "power": 1.26,
+      "gap": 2.53
+    },
+    {
+      "kind": "willow",
+      "x": 0.5,
+      "y": 0.215,
+      "color": "#ff285d",
+      "power": 1.26,
+      "gap": 0
+    },
+    {
+      "kind": "willow",
+      "x": 0.785,
+      "y": 0.26,
+      "color": "#ff285d",
+      "power": 1.26,
+      "gap": 0
+    },
+    {
+      "kind": "ring",
+      "x": 0.145,
+      "y": 0.25,
+      "color": "#ff9426",
+      "power": 1.11,
+      "gap": 2
+    },
+    {
+      "kind": "peony",
+      "x": 0.323,
+      "y": 0.363,
+      "color": "#ff9426",
+      "power": 1.11,
+      "gap": 0
+    },
+    {
+      "kind": "ring",
+      "x": 0.5,
+      "y": 0.4,
+      "color": "#ff9426",
+      "power": 1.11,
+      "gap": 0
+    },
+    {
+      "kind": "peony",
+      "x": 0.677,
+      "y": 0.363,
+      "color": "#ff9426",
+      "power": 1.11,
+      "gap": 0
+    },
+    {
+      "kind": "ring",
+      "x": 0.855,
+      "y": 0.25,
+      "color": "#ff9426",
+      "power": 1.11,
+      "gap": 0
+    },
+    {
+      "kind": "cross",
+      "x": 0.215,
+      "y": 0.255,
+      "color": "#b5dfff",
+      "power": 1.23,
+      "gap": 6.2
+    },
+    {
+      "kind": "cross",
+      "x": 0.5,
+      "y": 0.21,
+      "color": "#b5dfff",
+      "power": 1.23,
+      "gap": 0
+    },
+    {
+      "kind": "cross",
+      "x": 0.785,
+      "y": 0.255,
+      "color": "#b5dfff",
+      "power": 1.23,
+      "gap": 0
+    },
+    {
+      "kind": "fan",
+      "x": 0.215,
+      "y": 0.39,
+      "color": "#b5dfff",
+      "gap": 0.47
+    },
+    {
+      "kind": "fan",
+      "x": 0.785,
+      "y": 0.39,
+      "color": "#b5dfff",
+      "gap": 0
+    },
+    {
+      "kind": "peony",
+      "x": 0.145,
+      "y": 0.315,
+      "color": "#ff285d",
+      "power": 1.2,
+      "gap": 2.53
+    },
+    {
+      "kind": "peony",
+      "x": 0.323,
+      "y": 0.289,
+      "color": "#ff285d",
+      "power": 1.2,
+      "gap": 0
+    },
+    {
+      "kind": "peony",
+      "x": 0.5,
+      "y": 0.28,
+      "color": "#ff285d",
+      "power": 1.2,
+      "gap": 0
+    },
+    {
+      "kind": "peony",
+      "x": 0.677,
+      "y": 0.289,
+      "color": "#ff285d",
+      "power": 1.2,
+      "gap": 0
+    },
+    {
+      "kind": "peony",
+      "x": 0.855,
+      "y": 0.315,
+      "color": "#ff285d",
+      "power": 1.2,
+      "gap": 0
+    },
+    {
+      "kind": "waterburst",
+      "x": 0.145,
+      "y": 0.36,
+      "color": "#ff9426",
+      "power": 0.95,
+      "gap": 5.37
+    },
+    {
+      "kind": "waterburst",
+      "x": 0.323,
+      "y": 0.36,
+      "color": "#ff9426",
+      "power": 0.95,
+      "gap": 0
+    },
+    {
+      "kind": "waterburst",
+      "x": 0.5,
+      "y": 0.36,
+      "color": "#ff9426",
+      "power": 0.95,
+      "gap": 0
+    },
+    {
+      "kind": "waterburst",
+      "x": 0.677,
+      "y": 0.36,
+      "color": "#ff9426",
+      "power": 0.95,
+      "gap": 0
+    },
+    {
+      "kind": "waterburst",
+      "x": 0.855,
+      "y": 0.36,
+      "color": "#ff9426",
+      "power": 0.95,
+      "gap": 0
+    },
+    {
+      "kind": "willow",
+      "x": 0.145,
+      "y": 0.305,
+      "color": "#ff9426",
+      "power": 1.2,
+      "gap": 1.43
+    },
+    {
+      "kind": "willow",
+      "x": 0.323,
+      "y": 0.26,
+      "color": "#ff9426",
+      "power": 1.2,
+      "gap": 0
+    },
+    {
+      "kind": "willow",
+      "x": 0.5,
+      "y": 0.245,
+      "color": "#ff9426",
+      "power": 1.2,
+      "gap": 0
+    },
+    {
+      "kind": "willow",
+      "x": 0.677,
+      "y": 0.26,
+      "color": "#ff9426",
+      "power": 1.2,
+      "gap": 0
+    },
+    {
+      "kind": "willow",
+      "x": 0.855,
+      "y": 0.305,
+      "color": "#ff9426",
+      "power": 1.2,
+      "gap": 0
+    },
+    {
+      "kind": "chrysanthemum",
+      "x": 0.145,
+      "y": 0.31,
+      "color": "#ff9426",
+      "power": 1.18,
+      "gap": 5
+    },
+    {
+      "kind": "mille",
+      "x": 0.323,
+      "y": 0.231,
+      "color": "#ff285d",
+      "power": 1.18,
+      "gap": 0
+    },
+    {
+      "kind": "brocade",
+      "x": 0.5,
+      "y": 0.205,
+      "color": "#ff9426",
+      "power": 1.18,
+      "gap": 0
+    },
+    {
+      "kind": "mille",
+      "x": 0.677,
+      "y": 0.231,
+      "color": "#ff285d",
+      "power": 1.18,
+      "gap": 0
+    },
+    {
+      "kind": "chrysanthemum",
+      "x": 0.855,
+      "y": 0.31,
+      "color": "#ff9426",
+      "power": 1.18,
+      "gap": 0
+    },
+    {
+      "kind": "heart",
+      "x": 0.366,
+      "y": 0.4,
+      "color": "#ff285d",
+      "power": 0.91,
+      "gap": 0
+    },
+    {
+      "kind": "heart",
+      "x": 0.634,
+      "y": 0.4,
+      "color": "#ff285d",
+      "power": 0.91,
+      "gap": 0
+    },
+    {
+      "kind": "waterburst",
+      "x": 0.145,
+      "y": 0.385,
+      "color": "#ff9426",
+      "power": 0.93,
+      "gap": 3.07
+    },
+    {
+      "kind": "fan",
+      "x": 0.323,
+      "y": 0.385,
+      "color": "#ff9426",
+      "power": 0.93,
+      "gap": 0
+    },
+    {
+      "kind": "waterburst",
+      "x": 0.5,
+      "y": 0.385,
+      "color": "#ff9426",
+      "power": 0.93,
+      "gap": 0
+    },
+    {
+      "kind": "fan",
+      "x": 0.677,
+      "y": 0.385,
+      "color": "#ff9426",
+      "power": 0.93,
+      "gap": 0
+    },
+    {
+      "kind": "waterburst",
+      "x": 0.855,
+      "y": 0.385,
+      "color": "#ff9426",
+      "power": 0.93,
+      "gap": 0
+    }
+  ]
+}

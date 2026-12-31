@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "credit": "烟花模拟器 · 原创预设示例，使用内置资源",
+  "flowers": [
+    {
+      "id": "sea-glass",
+      "shape": "peony",
+      "name": "海玻璃",
+      "tint": [
+        0.09,
+        1,
+        0.73
+      ],
+      "tail": 0.24
+    }
+  ]
+}

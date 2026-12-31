@@ -1,0 +1,72 @@
+#composer{z-index:3;width:min(950px,96vw)}
+#composer #scoreTools{gap:5px}
+#scoreTools button{white-space:nowrap}
+#scoreTools #timelineMode{color:#f6d7a4;border:1px solid #f2d7ad45}
+#scoreTools #undo,#scoreTools #redo{font-size:19px;padding:0}
+#composer:has(#studio:not([hidden])){
+  width:min(1030px,96vw);bottom:max(2vh,env(safe-area-inset-bottom));max-height:60dvh;
+  background:linear-gradient(135deg,#10253bfa,#071526f7)
+}
+.arranging #bar{visibility:hidden}
+.arranging{min-height:100dvh;background:#050e1d radial-gradient(ellipse at top,#142945,#050e1d 74%)}
+.arranging>canvas,.arranging #markers{
+  position:fixed;top:var(--preview-top);left:50%;transform:translateX(-50%);
+  width:var(--preview-w);height:var(--preview-h);border-radius:10px
+}
+.arranging>canvas{box-shadow:0 0 0 1px #b3d2f030,0 12px 38px #01071480}
+.arranging #markers{pointer-events:none}
+.arranging .pin{position:absolute;pointer-events:auto;width:25px;height:25px;font-size:11px}
+#composer:has(#studio:not([hidden])) #editTip:not(.warn){display:none}
+#studio{border-block:1px solid #bcd8ff24;margin:10px 0}
+.timelineBar{display:flex;align-items:center;gap:6px;margin:9px 0;flex-wrap:wrap}
+.timelineBar .stretch{flex:1}
+#composer .timelineBar button,#composer .timelineBar select,#draftName,#templateName{
+  width:auto;min-width:0;float:none;background:#b3ceef10;color:#d4e3f5;
+  padding:0 10px;height:31px;min-height:31px;font-size:12px;border:1px solid #b3ceef1c;border-radius:8px;white-space:nowrap
+}
+#composer .timelineBar button[aria-pressed=true],#composer .timelineBar button:hover:not(:disabled){background:#f2d6a51a;border-color:#ffdf9d6e;color:#ffe2aa}
+#composer .timelineBar select{background:#13283f;max-width:126px}
+#composer #draftName{width:155px;height:31px;cursor:text}
+#composer input[type=range]{accent-color:#f3d7a5}
+#composer #zoom{width:86px}
+#previewSeek{min-width:86px;flex:1;height:24px}
+#previewTime{font-variant-numeric:tabular-nums;color:#ffdda3;font-size:12px;min-width:52px;text-align:center}
+#studioNote{min-height:18px;margin-bottom:7px;color:#a7c2de;font-size:12px;line-height:1.55}
+#trackWrap{display:flex;overflow:hidden;background:#061325b0;border:1px solid #394f6688;border-radius:10px}
+#trackLabels{flex:none;display:grid;grid-template-rows:22px repeat(4,25px);align-items:center;text-align:center;font-size:11px;letter-spacing:.1em;color:#adc9e1;width:47px;border-right:1px solid #334960}
+#trackLabels span:first-child{color:#f3cd96}
+#trackScroll{flex:1;min-width:0;overflow-x:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#61778c transparent}
+#trackSpace{height:124px}
+#tracks{position:sticky;left:0;display:block;height:124px;touch-action:none;cursor:crosshair}
+#templateDialog,#styleDialog{inset:0;transform:none;margin:auto;width:min(90vw,320px);max-height:90dvh}
+#templateName{margin:9px 0 15px;width:100%;height:40px;cursor:text}
+#templateDialog button,#styleDialog button{font-size:13px}
+#templateDialog button[value=confirm],#styleDialog button[value=confirm]{background:#f4d7a8;color:#13283f}
+#styleDialog label{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-block:14px}
+#styleDialog select{width:150px}
+@media(max-width:790px){
+  #composer header{flex-wrap:wrap}
+  #composer #scoreTools{order:3;width:100%;justify-content:space-between}
+  #composer #scoreTools button{font-size:12px;padding-inline:6px}
+  #composer #scoreTools #undo,#composer #scoreTools #redo{font-size:18px;min-width:30px}
+  #composer .timelineBar{gap:4px;margin:6px 0}
+  #composer .timelineBar button,#composer .timelineBar select{padding-inline:6px;min-width:26px}
+  #composer #draftName{width:min(33vw,155px)}
+  #composer #zoom{width:66px}
+  #composer #previewSeek{width:calc(100% - 65px);flex:none}
+  #composer #studioTools .stretch{flex-basis:100%;height:0}
+  #trackLabels{width:35px}
+}
+@media(max-height:600px){
+  #composer:has(#studio:not([hidden])){max-height:62dvh}
+  #composer #scoreTools{order:0;width:auto}
+}
+@media(max-width:410px){
+  #composer .scoreName{gap:4px}
+  #composer #scoreTools{gap:2px}
+  #composer #scoreTools button{letter-spacing:0;padding:0 4px}
+  #composer .timelineBar .stretch{display:none}
+  #composer #studioTools .stretch{display:block}
+  #composer #draftName{width:90px}
+  #composer #zoom{width:48px}
+}

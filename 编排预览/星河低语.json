@@ -1,0 +1,253 @@
+{
+  "version": 1,
+  "name": "星河低语",
+  "description": "特卡波湖银河下的蓝银星点与双层牡丹、闪烁星雨彼此回应，最后化为一线银色长尾。",
+  "scene": "tekapo",
+  "cues": [
+    {
+      "kind": "waterburst",
+      "x": 0.5,
+      "y": 0.4,
+      "color": "#548dff",
+      "power": 0.75,
+      "gap": 0.15
+    },
+    {
+      "kind": "ring",
+      "x": 0.27,
+      "y": 0.31,
+      "color": "#548dff",
+      "power": 0.9,
+      "gap": 1.18
+    },
+    {
+      "kind": "ring",
+      "x": 0.73,
+      "y": 0.31,
+      "color": "#548dff",
+      "power": 0.9,
+      "gap": 3.1
+    },
+    {
+      "kind": "fan",
+      "x": 0.28,
+      "y": 0.41,
+      "color": "#cce9ff",
+      "power": 0.74,
+      "gap": 0.72
+    },
+    {
+      "kind": "saturn",
+      "x": 0.5,
+      "y": 0.25,
+      "color": "#cce9ff",
+      "power": 1.12,
+      "gap": 2.78
+    },
+    {
+      "kind": "fan",
+      "x": 0.72,
+      "y": 0.41,
+      "color": "#cce9ff",
+      "power": 0.74,
+      "gap": 0.32
+    },
+    {
+      "kind": "peony",
+      "x": 0.29,
+      "y": 0.37,
+      "color": "#56d6e8",
+      "power": 0.9,
+      "gap": 4.68
+    },
+    {
+      "kind": "peony",
+      "x": 0.71,
+      "y": 0.37,
+      "color": "#56d6e8",
+      "power": 0.9,
+      "gap": 0
+    },
+    {
+      "kind": "ring",
+      "x": 0.3,
+      "y": 0.31,
+      "color": "#b99dff",
+      "gap": 6.5
+    },
+    {
+      "kind": "saturn",
+      "x": 0.5,
+      "y": 0.27,
+      "color": "#cce9ff",
+      "gap": 0
+    },
+    {
+      "kind": "ring",
+      "x": 0.7,
+      "y": 0.31,
+      "color": "#b99dff",
+      "gap": 0
+    },
+    {
+      "kind": "fan",
+      "x": 0.19,
+      "y": 0.42,
+      "color": "#548dff",
+      "power": 0.85,
+      "gap": 1.07
+    },
+    {
+      "kind": "fan",
+      "x": 0.81,
+      "y": 0.42,
+      "color": "#548dff",
+      "power": 0.85,
+      "gap": 0
+    },
+    {
+      "kind": "doublepeony",
+      "x": 0.5,
+      "y": 0.23,
+      "color": "#b99dff",
+      "power": 1.13,
+      "gap": 4.43
+    },
+    {
+      "kind": "ring",
+      "x": 0.33,
+      "y": 0.35,
+      "color": "#548dff",
+      "power": 0.77,
+      "gap": 0.65
+    },
+    {
+      "kind": "ring",
+      "x": 0.67,
+      "y": 0.35,
+      "color": "#548dff",
+      "power": 0.77,
+      "gap": 0
+    },
+    {
+      "kind": "cross",
+      "x": 0.27,
+      "y": 0.32,
+      "color": "#cce9ff",
+      "power": 0.94,
+      "gap": 5.85
+    },
+    {
+      "kind": "cross",
+      "x": 0.73,
+      "y": 0.32,
+      "color": "#cce9ff",
+      "power": 0.94,
+      "gap": 2
+    },
+    {
+      "kind": "silverrain",
+      "x": 0.34,
+      "y": 0.27,
+      "color": "#cce9ff",
+      "power": 1.08,
+      "gap": 3.2
+    },
+    {
+      "kind": "silverrain",
+      "x": 0.66,
+      "y": 0.27,
+      "color": "#cce9ff",
+      "power": 1.08,
+      "gap": 1.1
+    },
+    {
+      "kind": "fan",
+      "x": 0.24,
+      "y": 0.4,
+      "color": "#56d6e8",
+      "power": 0.85,
+      "gap": 8.27
+    },
+    {
+      "kind": "fan",
+      "x": 0.76,
+      "y": 0.4,
+      "color": "#56d6e8",
+      "power": 0.85,
+      "gap": 0
+    },
+    {
+      "kind": "willow",
+      "x": 0.2,
+      "y": 0.325,
+      "color": "#548dff",
+      "power": 0.98,
+      "gap": 1
+    },
+    {
+      "kind": "ring",
+      "x": 0.36,
+      "y": 0.282,
+      "color": "#b99dff",
+      "power": 0.98,
+      "gap": 0
+    },
+    {
+      "kind": "willow",
+      "x": 0.5,
+      "y": 0.27,
+      "color": "#cce9ff",
+      "power": 0.98,
+      "gap": 0
+    },
+    {
+      "kind": "ring",
+      "x": 0.64,
+      "y": 0.282,
+      "color": "#b99dff",
+      "power": 0.98,
+      "gap": 0
+    },
+    {
+      "kind": "willow",
+      "x": 0.8,
+      "y": 0.325,
+      "color": "#548dff",
+      "power": 0.98,
+      "gap": 0
+    },
+    {
+      "kind": "fan",
+      "x": 0.31,
+      "y": 0.41,
+      "color": "#548dff",
+      "power": 0.77,
+      "gap": 3.07
+    },
+    {
+      "kind": "fan",
+      "x": 0.69,
+      "y": 0.41,
+      "color": "#548dff",
+      "power": 0.77,
+      "gap": 0
+    },
+    {
+      "kind": "fan",
+      "x": 0.27,
+      "y": 0.43,
+      "color": "#548dff",
+      "power": 0.66,
+      "gap": 2.03
+    },
+    {
+      "kind": "fan",
+      "x": 0.73,
+      "y": 0.43,
+      "color": "#548dff",
+      "power": 0.66,
+      "gap": 0.3
+    }
+  ]
+}

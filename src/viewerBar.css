@@ -1,0 +1,136 @@
+/* Sound leads the bar; settings stays in the right-hand utility group. */
+#bar #kindPicker {position:relative;display:flex;align-items:center;justify-content:space-between;gap:6px;width:96px;max-width:none;min-width:0;flex:none;height:42px;padding:0 10px;border:0;border-radius:22px;background:transparent;color:inherit;font:inherit;font-size:13px;letter-spacing:0}
+#bar #kindPicker:is(:hover,:focus-visible,[aria-expanded=true]) {background:#e2efff19}
+#kindPicker span {display:block;flex:1;width:auto;min-width:0;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#kindPicker svg {flex:none;width:13px;height:13px;pointer-events:none;transition:transform .18s ease}
+#kindPicker[aria-expanded=true] svg {transform:rotate(180deg)}
+/* Explicit visual clipping also prevents out-of-bounds scroll-layer paint
+   in software compositors. Other popovers retain their current styling. */
+#kindMenu {clip-path:inset(0 round 16px)}
+#flowers #dye {text-align:center;text-align-last:center}
+:is(#kindMenu,.local-picker-menu) {position:fixed;inset:auto;margin:0;padding:6px;width:min(152px,calc(100vw - 16px));box-sizing:border-box;overflow-y:auto;overscroll-behavior:contain;border:1px solid #cbdaff33;border-radius:16px;background:#19243e;color:#e8f3ff;box-shadow:0 14px 36px #01031299;scrollbar-width:thin;scrollbar-color:#627d98 transparent}
+:is(#kindMenu,.local-picker-menu) {opacity:0;transform:translateY(5px) scale(.98);transform-origin:bottom center;transition:opacity .18s ease,transform .18s ease,display .18s allow-discrete,overlay .18s allow-discrete}
+:is(#kindMenu,.local-picker-menu)[data-side=below] {transform:translateY(-5px) scale(.98);transform-origin:top center}
+:is(#kindMenu,.local-picker-menu):popover-open {opacity:1;transform:translateY(0) scale(1)}
+@starting-style {
+  :is(#kindMenu,.local-picker-menu):popover-open {opacity:0;transform:translateY(5px) scale(.98)}
+  :is(#kindMenu,.local-picker-menu)[data-side=below]:popover-open {transform:translateY(-5px) scale(.98)}
+}
+@media(prefers-reduced-motion:reduce){:is(#kindMenu,.local-picker-menu),#kindPicker svg {transition:none}}
+:is(#kindMenu,.local-picker-menu)::-webkit-scrollbar {width:6px}
+:is(#kindMenu,.local-picker-menu)::-webkit-scrollbar-thumb {background:#627d98;border-radius:6px}
+:is(#kindMenu,.local-picker-menu)::-webkit-scrollbar-track {background:transparent;margin:12px 0}
+:is(#kindMenu,.local-picker-menu) button {display:block;float:none;width:100%;height:auto;min-height:36px;padding:9px 10px;border:0;border-radius:10px;background:transparent;color:inherit;text-align:left;font:14px/1.4 system-ui,'Microsoft YaHei',sans-serif;cursor:pointer}
+:is(#kindMenu,.local-picker-menu) button:hover,:is(#kindMenu,.local-picker-menu) button[aria-selected=true] {background:#afc3ff25;color:#e5edff}
+:is(#kindMenu,.local-picker-menu) button:focus-visible {outline:2px solid #a4e1ff;outline-offset:-2px}
+:is(#kindMenu,.local-picker-menu) .kindMenuGroup {padding:9px 12px 4px;color:#9eafc8;font-size:12px}
+.local-picker-menu button {overflow-wrap:anywhere;white-space:normal}
+:root {--ember:#ffdb9e;--lake-panel:#0a1b2df7;--lake-line:#bfdef52b;--lake-text:#e8f3ff}
+nav#bar.viewer-bar {
+  background:linear-gradient(150deg,#bedaff12,transparent 55%),#0c1127d9;
+  border:1px solid #cbdaff33;border-top-color:#deebff4d;
+  box-shadow:0 10px 36px #01031255,inset 0 1px #ffffff09;
+  backdrop-filter:blur(20px) saturate(135%);color:#e4eafa
+}
+.viewer-bar :focus-visible,#flowers :focus-visible {outline:2px solid #a4e1ff;outline-offset:-2px}
+.viewer-hint {
+  position:absolute;bottom:calc(100% + 12px);left:0;width:max-content;max-width:100%;
+  padding:9px 15px;border-radius:16px;border:1px solid #bcd6ff38;background:#101d35f5;
+  color:var(--lake-text);box-shadow:0 6px 24px #02091a40;font-size:13px;line-height:1.5;
+  letter-spacing:.02em;white-space:normal;text-align:center;pointer-events:none;
+  animation:viewer-hint 5s ease both
+}
+#bar .viewer-hint {bottom:calc(var(--bar-stack) + 10px)}
+.viewer-hint[data-topic=opening] {left:50%;transform:translateX(-50%)}
+body.quiet #bar.viewer-bar:has(.viewer-hint) {
+  opacity:1;pointer-events:auto
+}
+@keyframes viewer-hint {
+  0%,100% {opacity:0}
+  6%,92% {opacity:1}
+}
+@media(prefers-reduced-motion:reduce){.viewer-hint {animation:none}}
+#bar.viewer-bar #edit {background:linear-gradient(115deg,#ccedff,#b8c8ff 55%,#d1c5ff);color:#151f44}
+#flowers,#scenery {background:var(--lake-panel);color:var(--lake-text);border-color:var(--lake-line)}
+#paletteHeader h1,#scenery h1 {font-size:18px;font-weight:600;letter-spacing:.06em}
+#paletteHeader form>button,#scenery form>button {width:40px;height:40px}
+
+@media(max-width:790px){
+  body #bar.viewer-bar {width:min(96vw,500px);grid-template-columns:repeat(3,minmax(0,1fr)) 1.6fr repeat(4,minmax(0,1fr))}
+  #bar.viewer-bar #kindPicker,#bar.viewer-bar #launch {grid-column:span 3;width:100%;max-width:none}
+  #bar.viewer-bar #record {grid-column:span 2}
+  #bar.viewer-bar #settings {grid-row:1;grid-column:7}
+  #bar.viewer-bar #full {grid-row:1;grid-column:8}
+}
+@media(max-width:480px){
+  /* Four controls per row; manual controls occupy a separate third row. */
+  body #bar.viewer-bar {width:min(96vw,380px);grid-template-columns:repeat(12,minmax(0,1fr));row-gap:4px}
+  #bar.viewer-bar #transport #chapters {min-height:42px}
+  body #bar.viewer-bar button {grid-column:span 3;min-height:42px;border-radius:18px}
+  #bar.viewer-bar #settings {grid-row:2;grid-column:7/span 3}
+  #bar.viewer-bar #full {display:flex;grid-row:2;grid-column:10/span 3}
+  #bar.viewer-bar #kindPicker,#bar.viewer-bar #launch,#bar.viewer-bar #record {grid-row:3;grid-column:span 4;min-height:42px}
+  body #bar.viewer-bar #sound {padding:0}
+}
+
+/* Keep shared controls consistent across all play states, while manual tools
+   use their existing natural layout. */
+#bar.viewer-bar #soundGroup{position:relative;display:flex;align-items:center;justify-content:center;width:78px;min-width:0;flex:none}
+#bar.viewer-bar #soundGroup #sound{width:100%;height:42px;padding:0 10px;gap:6px;letter-spacing:0}
+#bar.viewer-bar #soundText{display:inline}
+#bar.viewer-bar #soundGroup #volumeFloat{position:absolute;z-index:5;left:50%;bottom:100%;transform:translate(-50%,4px);padding-bottom:9px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .18s,transform .18s,visibility .18s}
+#bar.viewer-bar #soundGroup[data-volume-open] #volumeFloat{opacity:1;visibility:visible;transform:translate(-50%,0);pointer-events:auto}
+#volumeSurface{width:49px;height:160px;padding:9px 5px;display:flex;flex-direction:column;align-items:center;gap:8px;border:1px solid #cbdaff40;background:#101b32e8;backdrop-filter:blur(20px) saturate(135%);border-radius:16px;box-shadow:0 6px 28px #02091d88}
+#volumeQuickValue{font-size:11px;color:#e4eafa;font-variant-numeric:tabular-nums}
+#bar.viewer-bar #soundGroup #vol{display:block;position:static;writing-mode:vertical-lr;direction:rtl;appearance:none;flex:1;min-height:0;width:24px;height:112px;margin:0;touch-action:none;background:linear-gradient(to top,#c9defa var(--level,72%),#c7d9ff33 0) center/4px 100% no-repeat}
+#bar.viewer-bar #vol::-webkit-slider-thumb{appearance:none;width:14px;height:14px;border-radius:50%;background:#edf3ff}
+#bar.viewer-bar #vol::-moz-range-thumb{width:14px;height:14px;border:0;border-radius:50%;background:#edf3ff}
+#bar.viewer-bar #palette,#bar.viewer-bar #mode,#bar.viewer-bar #launch,#bar.viewer-bar #record{color:inherit}
+#bar.viewer-bar #record[aria-pressed=true]{color:#ffa498}
+#bar.viewer-bar #edit,#bar.viewer-bar #palette,#bar.viewer-bar #mode,#bar.viewer-bar #launch,#bar.viewer-bar #record{height:42px;padding-inline:10px;gap:6px;letter-spacing:0}
+#bar.viewer-bar #palette svg{flex:none;width:18px;height:18px}
+#bar.viewer-bar #capacity{color:inherit}
+@media(min-width:791px){
+  body #bar.viewer-bar{display:flex;width:max-content;max-width:96vw;gap:4px;padding:5px 8px;flex-wrap:wrap}
+  #bar.viewer-bar .sep{display:block;margin:0 3px;height:20px;flex:none}
+  #bar.viewer-bar #mode{width:66px;flex:none}
+  #bar.viewer-bar #palette{width:80px;flex:none}
+  #bar.viewer-bar #edit{width:99px;flex:none}
+  #bar.viewer-bar #launch{width:112px;flex:none}
+  #bar.viewer-bar #record{width:76px;flex:none}
+  #bar.viewer-bar #kindPicker{height:42px;margin:0;width:96px}
+  #bar.viewer-bar #edit svg,#bar.viewer-bar #launch svg{display:block}
+}
+@media(min-width:791px) and (max-width:950px){
+  body #bar.viewer-bar{gap:2px;padding-inline:5px}
+  #bar.viewer-bar #soundGroup{width:42px}
+  #bar.viewer-bar #soundText{display:none}
+  #bar.viewer-bar #soundGroup #sound{padding:0}
+  #bar.viewer-bar #mode{width:52px;padding-inline:4px}
+  #bar.viewer-bar #palette{width:66px;padding-inline:4px}
+  #bar.viewer-bar #edit{width:84px;padding-inline:5px}
+  #bar.viewer-bar #kindPicker{width:82px}
+  #bar.viewer-bar #launch{width:99px;padding-inline:4px}
+  #bar.viewer-bar #record{width:62px;padding-inline:4px}
+  #bar.viewer-bar .sep{margin:0 2px}
+}
+@media(max-width:790px){
+  body #bar.viewer-bar #soundGroup{width:100%}
+  body #bar.viewer-bar #soundGroup #sound{padding:0}
+  #bar.viewer-bar #soundText{display:none}
+  body #bar.viewer-bar #mode,body #bar.viewer-bar #palette,body #bar.viewer-bar #edit{padding:0;gap:3px}
+  #bar.viewer-bar #palette svg{width:15px;height:15px}
+}
+@media(max-width:480px){
+  body #bar.viewer-bar #soundGroup{grid-column:span 3}
+}
+@media(prefers-reduced-motion:reduce){#bar.viewer-bar #volumeFloat{transition:none}}
+
+/* Compact project entry in the settings panel. */
+.settings-about {grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--lake-line);padding:8px 0 2px;font-size:12px;color:#b2c7dc}
+#panel .settings-about {margin-top:10px}
+.settings-about .project-repository-link {display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:6px 8px;border-radius:9px;color:#d5def4;text-decoration:none;font-size:13px;white-space:nowrap;transition:background .18s,color .18s}
+.settings-about .project-repository-link:is(:hover,:focus-visible) {background:#b0c7ff20;color:#edf7ff}
+.project-repository-link .project-mark {width:16px;height:16px;fill:currentColor;stroke:none}
+.project-repository-link .project-external {width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.5;opacity:.72}
+@media(prefers-reduced-motion:reduce){.project-repository-link{transition:none!important}}

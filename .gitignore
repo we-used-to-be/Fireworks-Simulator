@@ -1,0 +1,14 @@
+node_modules/
+output/
+*.html.tmp
+/烟花模拟器.html
+/湖上余光.html
+.env
+.env.*
+*.sqlite
+*.sqlite-*
+*.db
+*.pem
+*.key
+*.log
+.DS_Store

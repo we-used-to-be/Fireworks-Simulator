@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "credit": "烟花模拟器 · 内置原创星空远景，程序生成风声，供示例使用",
+  "scenes": [
+    {
+      "id": "highland",
+      "name": "星野微风",
+      "plate": "tekapo.png",
+      "sound": "wind.wav",
+      "surface": "alpine",
+      "wave": 0.55,
+      "moonU": -1,
+      "horizonUV": 0.194
+    }
+  ],
+  "flowers": [
+    {
+      "id": "rose-ring",
+      "shape": "ring",
+      "name": "蔷薇环",
+      "tint": [
+        1,
+        0.12,
+        0.45
+      ],
+      "tail": 0.32
+    }
+  ],
+  "scores": [
+    {
+      "id": "starfield",
+      "name": "风过星野",
+      "scene": "highland",
+      "cues": [
+        {
+          "kind": "rose-ring",
+          "x": 0.62,
+          "y": 0.32,
+          "gap": 1
+        },
+        {
+          "kind": "ring",
+          "x": 0.34,
+          "y": 0.3,
+          "gap": 0.8
+        },
+        {
+          "kind": "willow",
+          "x": 0.52,
+          "y": 0.21,
+          "gap": 4
+        }
+      ]
+    }
+  ]
+}
