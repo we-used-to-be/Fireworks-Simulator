@@ -1,0 +1,93 @@
+name: Security and offline validation
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  security:
+    name: Secrets and public-source boundary
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check public-source boundary
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import pathlib, subprocess
+
+          root_files = {'.gitignore', 'LICENSE', 'README.md', 'SECURITY.md',
+                        'package.json', 'package-lock.json', '素材来源.md'}
+          allowed_suffixes = {
+              '.github': {'.yml', '.yaml', '.md'},
+              'src': {'.js', '.mjs', '.css', '.html', '.glsl', '.json'},
+              'test': {'.js', '.mjs', '.json'},
+              'tools': {'.js', '.mjs'},
+              'assets': {'.png', '.jpg', '.jpeg', '.webp', '.mp3', '.wav', '.ogg', '.svg'},
+              '扩展示例': {'.json'}, '编排预览': {'.json'},
+          }
+          private_parts = {'online', 'server', 'backend', 'private', 'secrets',
+                           'deploy', 'deployment', 'logs', 'node_modules', 'dist',
+                           'output', 'database', 'databases', 'operator', 'data'}
+          bad = []
+          entries = subprocess.check_output(['git', 'ls-files', '--stage', '-z']).split(b'\0')
+          for entry in filter(None, entries):
+              meta, raw_path = entry.split(b'\t', 1)
+              mode = meta.split()[0]
+              path = pathlib.PurePosixPath(raw_path.decode('utf-8'))
+              parts = path.parts
+              allowed = str(path) in root_files or (
+                  len(parts) > 1 and path.suffix.lower() in allowed_suffixes.get(parts[0], set())
+              )
+              suspicious = any(
+                  part.lower() in private_parts or part.lower().startswith('.env')
+                  for part in parts
+              )
+              if not allowed or suspicious or mode not in (b'100644', b'100755'):
+                  bad.append(str(path))
+          if bad:
+              print('Files outside the approved offline release scope:', *bad, sep='\n')
+              raise SystemExit(1)
+          print('Offline public-source boundary passed.')
+          PY
+      - name: Install pinned Gitleaks
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl --fail --silent --show-error --location --retry 3 \
+            https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz \
+            -o gitleaks.tar.gz
+          echo '551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  gitleaks.tar.gz' | sha256sum --check
+          tar -xzf gitleaks.tar.gz gitleaks
+      - name: Scan Git history for secrets
+        shell: bash
+        run: |
+          # This exact historical fingerprint is a localStorage hint key, not a credential.
+          printf '%s\n' '08120e95ffd889d4b8c10e2a2fcf10e516da519b:src/viewerHints.js:generic-api-key:6' > "$RUNNER_TEMP/.gitleaksignore"
+          "$RUNNER_TEMP/gitleaks" git --log-opts=HEAD --redact=100 --no-banner --gitleaks-ignore-path "$RUNNER_TEMP/.gitleaksignore" .
+
+  validate:
+    name: Dependency audit, tests and offline build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts --no-fund --no-audit
+      - run: npm audit --audit-level=high
+      - run: npm test
+      - run: npm run build
