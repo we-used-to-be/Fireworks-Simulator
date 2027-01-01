@@ -26,7 +26,8 @@ export const shapes=Object.freeze({
   silverrain:{name:'银色闪烁星雨',slot:10,tail:.62,tint:[.77,.90,1],rate:1.0,grain:14},
   // The retired v1 jellyfish ID still migrates to silverrain.
   jellyrise:{name:'水母烟花',slot:9.5,tail:.48,tint:[.10,.76,1],rate:1.27,grain:6,low:true},
-  supernova:{name:'万星二重爆',split:1.34,slot:11,tail:.82,tint:[1,.52,.105],rate:.83,grain:16}
+  supernova:{name:'万星二重爆',split:1.34,slot:11,tail:.82,tint:[1,.52,.105],rate:.83,grain:16},
+  goldcluster:{name:'金色裂星簇',split:1.14,slot:10.5,tail:.65,tint:[1,.67,.22],rate:1.04,grain:12}
 })
 export const styleIds=Object.fromEntries(Object.keys(shapes).map((name,i)=>[name,i]))
 export const riseTimes=Object.freeze([0,.23,.51,.72,1.02,1.26,1.48,1.82,2.09,2.31,2.63,2.92,3.22])
@@ -150,6 +151,34 @@ function particles(shape){
           q*energy+v[2]*carry,.89+rand()*.25,1.73+rand()*1.09,lag)
         const p=stars.at(-1)
         p.fuel[3]=1
+        p.origin=origin
+      }
+    }
+  }else if(shape==='goldcluster'){
+    // Sparse 3-D crown: small individual bouquets remain legible in the
+    // gaps, rather than becoming the dense cloud of the supernova effect.
+    const groups=32,k=.74
+    for(let i=0;i<groups;i++){
+      const angle=i*2.399963+(rand()-.5)*.26,z=1-2*(i+rand())/groups
+      const speed=i%7===0?48+rand()*12:68+rand()*12
+      const r=Math.sqrt(1-z*z)*speed
+      const v=[r*Math.cos(angle),r*Math.sin(angle)+4,speed*z]
+      const lag=burnAge(shapes.goldcluster.split+rand()*.24)
+      const drag=Math.exp(-lag*k),f=(1-drag)/k
+      const origin=[v[0]*f,v[1]*f-SHOW.gravity*(lag-f)/k,v[2]*f]
+      star(...v,k,lag+.22)
+      const pulse=rand(),turn=rand()*tau,size=11.6+rand()*6.0
+      for(let j=0;j<12;j++){
+        const a=turn+j*2.399963,q=1-2*(j+.5)/12
+        // A warm small central point and 11 softly spread 3-D petals, with
+        // slightly differing reaches and local lifetimes in the same bouquet.
+        const energy=j===0?0:size*(.77+rand()*.38),d=energy*Math.sqrt(1-q*q)
+        const carry=drag*.43
+        star(d*Math.cos(a)+v[0]*carry,d*Math.sin(a)+(v[1]-SHOW.gravity*f)*carry,
+          q*energy+v[2]*carry,1.12,1.78+rand()*.70,lag)
+        const p=stars.at(-1)
+        p.fuel[3]=j===0?2:1
+        p.grain[3]=pulse
         p.origin=origin
       }
     }
@@ -289,6 +318,7 @@ export function naturalPreviewAge(t,shape){
   const f=Math.max(0,Math.min(1,(t-.27)/1.82))
   if(shape==='jellyrise')return .85+2.57*f
   if(shape==='supernova')return .42+2.34*f
+  if(shape==='goldcluster')return .89+1.68*f
   return shape==='goldwillow'?1.2+.83*f:shape==='silverrain'?1.05+1.05*f:.80+.65*f
 }
 // Each trusted shape has a canonical generator identity. Aliases only vary uniforms.
@@ -328,7 +358,8 @@ const palettes={
   doublepeony:[[rose,gold],[lilac,silver],[ice,peach]],
   silverrain:[[silver,[.91,.98,1]],[silver,silver],[[.85,.92,1],[.70,.84,1]]],
   jellyrise:[[jade,lilac],[ice,rose],[lilac,peach]],
-  supernova:[[gold,silver],[lilac,silver],[rose,gold]]
+  supernova:[[gold,silver],[lilac,silver],[rose,gold]],
+  goldcluster:[[[1,.64,.19],[1,.88,.49]],[[1,.73,.27],[1,.93,.66]],[[1,.56,.12],[1,.81,.38]]]
 }
 export function appearance(kind=defaultKind,draw){
   const choices=Object.hasOwn(palettes,kind)?palettes[kind]:shellProfiles[kind]?.digit!==undefined&&kind===shellProfiles[kind].shape?[[gold,gold],[silver,silver],[rose,rose]]:null

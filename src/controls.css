@@ -233,7 +233,7 @@ body:has(dialog[open]) #message{visibility:hidden}
 }
 
 :root{--bar-stack:56px;--card-bottom:calc(max(4vh,env(safe-area-inset-bottom)) + var(--bar-stack) + 12px)}
-#bar #capacity{display:inline-block;flex:none;width:5.3ch;font-variant-numeric:tabular-nums;text-align:center;letter-spacing:0}
+#bar #capacity{display:inline-block;flex:none;width:7ch;font-variant-numeric:tabular-nums;text-align:center;letter-spacing:0}
 #bar #launch{min-width:0}
 #soundGroup{display:flex;align-items:center;gap:2px;width:132px;flex:none;min-width:0}
 #soundGroup #sound{width:auto;flex:1;min-width:0;padding-inline:8px}
@@ -340,7 +340,7 @@ dialog form>button{width:32px;height:32px;font-size:21px;line-height:1}
 #panel label,#panel .musicRow{min-height:37px}
 @media(max-width:680px){
   #flowers,#scoreHub,#scenery,#panel,#guide,#composer{max-height:min(45dvh,calc(100dvh - var(--card-bottom) - 10px));padding:10px 12px}
-  #bar #capacity{font-size:10px;width:5.3ch}
+  #bar #capacity{font-size:10px;width:7ch}
 }
 
 @media(max-width:680px){

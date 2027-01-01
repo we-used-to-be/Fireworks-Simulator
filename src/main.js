@@ -3,7 +3,7 @@ import {bindViewerBar,viewerControlsEngaged} from './viewerBar.js'
 import {previewFor} from './previews.js'
 import {bindGestures,makeTake,pattern} from './gestures.js'
 import {openPalette} from './palette.js'
-import {MAX_CUES,availableScenes} from './format.js'
+import {MAX_CUES,availableScenes,liveLabel} from './format.js'
 import {bindLibrary} from './library.js'
 import {shellProfiles} from './profiles.js'
 import {shoreline,places} from './content.js'
@@ -11,7 +11,7 @@ import {adaptive,frameLoop,idleTimer} from './adaptive.js'
 import {createScene} from './scene.js'
 import {clock,SHOW} from './show.js'
 import {createAudio} from './sound.js'
-import {aim,createDirector,MAX_LIVE} from './director.js'
+import {aim,createDirector} from './director.js'
 import {duration} from './scoreJson.js'
 import {acts} from './repertoire.js'
 import {festivals} from './festivals.js'
@@ -87,7 +87,7 @@ function editTake(){
 function fire(p,t){
   const result=director.add(p,t)
   if(result!=='ok'){
-    tip(result==='reserved'?'为即将发射的烟花秀预留了名额':'已有 '+MAX_LIVE+' 枚在空中，等余烬散去再放')
+    tip(result==='reserved'?'为即将发射的烟花秀预留了名额':'已达到当前燃放上限，暂不能加放')
     return false
   }
   $('message').hidden=true
@@ -114,7 +114,7 @@ function launch(p=target,single=false){
   const stagger=name==='wave'||name==='stairs'
   for(const [i,shot] of pattern(name,p).entries()){
     if(stagger&&i){
-      if(pending.length<MAX_LIVE)pending.push({shot,at:t+i*.24})
+      if(pending.length<director.limit)pending.push({shot,at:t+i*.24})
     }else if(!fire(shot,t)||editor.open)break
   }
   pending.sort((a,b)=>a.at-b.at)
@@ -295,7 +295,7 @@ function paint(){
     layer.lastElementChild.style.opacity=outro
   }
   const live=director.active(elapsed)
-  const count=live.length+'/'+MAX_LIVE
+  const count=live.length+'/'+director.limit
   if($('capacity').textContent!==count)$('capacity').textContent=count
   scene.draw(elapsed,weather,waves,live)
 }
@@ -440,7 +440,7 @@ function setupSettingsPicker(id){
   return sync
 }
 function setupSettingsControls(){
-  const sync=[...['tempo','quality','programs'].map(setupSettingsPicker)]
+  const sync=[...['tempo','quality','programs','liveCapacity'].map(setupSettingsPicker)]
   const ranges=['master','effects','beds','musicLevel','wind']
   const syncRange=id=>{
     const input=$(id),min=Number(input.min||0),max=Number(input.max||100)
@@ -455,10 +455,12 @@ function setupSettingsControls(){
 }
 function preferences(){
   fillFlowers()
-  const ids=['quality','tempo','vol','beds','effects','musicLevel','soft','dim','reduced','still','living','wind']
+  const ids=['quality','tempo','liveCapacity','vol','beds','effects','musicLevel','soft','dim','reduced','still','living','wind']
   const key='afterglow.preferences.v1'
   const motion=matchMedia('(prefers-reduced-motion: reduce)')
   $('reduced').checked=motion.matches
+  // A desktop gets a higher creative default; compact or low-memory devices stay conservative.
+  $('liveCapacity').value=matchMedia('(pointer: coarse)').matches||innerWidth<760||(navigator.deviceMemory??8)<4?'18':'32'
   function apply(id){
     const values={}
     for(const k of ids)values[k]=$(k).type==='checkbox'?$(k).checked:$(k).value
@@ -471,6 +473,7 @@ function preferences(){
       }
     }
     if(!id||id==='quality')governor.set(values.quality)
+    if(!id||id==='liveCapacity'){const at=id?timeline.read(now()):undefined;director.setLiveLimit(values.liveCapacity,at);$('liveLimit').textContent=liveLabel(values.liveCapacity);if(id)audio.seek(at)}
     audio.level(values.vol/100)
     audio.tracks({fx:values.effects/100,bed:values.beds/100,musicLevel:values.musicLevel/100,soft:values.soft})
     const strength=values.wind/100
@@ -488,7 +491,8 @@ function preferences(){
   for(const id of ids){
     const node=$(id),v=saved?.[id]
     if(node.type==='checkbox'&&typeof v==='boolean')node.checked=v
-    if(typeof v==='string'&&(node.type==='range'||[...node.options??[]].some(o=>o.value===v)))node.value=v
+    if(id==='liveCapacity'&&v==='unlimited')node.value='128'
+    else if(typeof v==='string'&&(node.type==='range'||[...node.options??[]].some(o=>o.value===v)))node.value=v
     node.oninput=()=>apply(id)
   }
   if(initial?.mode==='auto')$('tempo').value=initial.tempo
@@ -575,7 +579,7 @@ function listPlaces(){
   $('sceneMenu').append(browse)
 }
 function bind(){
-  $('liveLimit').textContent=MAX_LIVE
+  $('liveLimit').textContent=liveLabel($('liveCapacity').value)
   listPlaces()
   const library=bindLibrary({
     onImportScores:programs=>editor.addImportedShows(programs),

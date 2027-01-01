@@ -195,6 +195,13 @@ export function room(ctx,buffers,volume,includeBeds=true,initialScene=shoreline)
           add(buffers.crack,at+.016+i*.026,.087*(1-i/25),.86+rng()*.71,pan+(rng()-.5)*.98)
         return
       }
+      if(shape==='goldcluster'){
+        // Quiet, scattered digital crackles rather than a second large report.
+        add(ornamentTexture(shape),at,.25,1,pan)
+        for(let i=0;i<5;i++)add(buffers.crack,at+i*.08+rng()*.035,.068-i*.006,
+          1.1+rng()*.29,pan+(rng()-.5)*.42)
+        return
+      }
       // A cluster of small reports for mille, a tight double snap for cross.
       const clusters=shape==='mille'?6:2
       for(let i=0;i<clusters;i++){
@@ -226,7 +233,7 @@ export function room(ctx,buffers,volume,includeBeds=true,initialScene=shoreline)
       }
       if(shape==='waterburst')add(buffers.crack,at+.082,.22,.46,-pan*.84)
       const texture=ornamentTexture(shape)
-      if(texture&&shape!=='supernova')add(texture,at+.18,.28,.99,pan)
+      if(texture&&shape!=='supernova'&&shape!=='goldcluster')add(texture,at+.18,.28,.99,pan)
       for(let i=0;i<profile.grain;i++){
         const t=rng()**1.5
         add(buffers.crack,at+scatter+span*t,.005+.029*(1-t)*rng(),1.23+rng()*.8,pan+(rng()-.5)*.58)

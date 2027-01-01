@@ -9,7 +9,7 @@ uniform bool liRiver;
 uniform int surface,count;
 uniform vec4 emitters[MAX_LIVE],smoke[MAX_LIVE],weather[MAX_LIVE];
 uniform vec3 colors[MAX_LIVE];
-uniform float sizes[MAX_LIVE];
+uniform float sizes[MAX_LIVE],emitterFade[MAX_LIVE];
 float sq(float x){return x*x;}
 vec2 noise(vec2 p){return texture2D(noiseTex,p/256.).rg;}
 float billow(vec2 p,float age){
@@ -65,7 +65,7 @@ void main(){
           vec2 swirl=noise(seed+vec2(dx*36.,delta.y*51.-sec*.18))-.5;
           float width=.0021+.005*age*plume.y;
           float ribbon=exp(-sq(dx/width+swirl.x*2.4));
-          tau+=ribbon*smoothstep(.08,.54,age)*(1.-smoothstep(.64,3.1,age))
+          tau+=emitterFade[i]*ribbon*smoothstep(.08,.54,age)*(1.-smoothstep(.64,3.1,age))
             *(1.-smoothstep(.0,1.65,sec))*.15*(.83+swirl.y);
         }
       }
@@ -84,7 +84,7 @@ void main(){
     float edge=(1.-smoothstep(.62,1.34,rim))*(.42+.58*smoothstep(.08,.53,rim));
     float textureDensity=billow(seed+q*3.85+curl*.66,sec);
     float fade=smoothstep(1.05,1.92,sec)*(1.-smoothstep(.41,1.,sec/plume.w));
-    tau+=edge*textureDensity*fade*.72;
+    tau+=emitterFade[i]*edge*textureDensity*fade*.72;
   }
   gl_FragColor=vec4(scatter,tau);
 }

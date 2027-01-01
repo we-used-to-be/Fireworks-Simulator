@@ -5,8 +5,9 @@ import year from '../assets/previews/shows/new-year.webp'
 import starlight from '../assets/previews/shows/starlight.webp'
 import aurora from '../assets/previews/shows/aurora.webp'
 import mountain from '../assets/previews/shows/mountain-song.webp'
+import victoria from '../assets/previews/shows/victoria-harbour.webp'
 
-export const posters={letter,crossing,mirror,'new-year':year,starlight,aurora,'mountain-song':mountain}
+export const posters={letter,crossing,mirror,'new-year':year,starlight,aurora,'mountain-song':mountain,'victoria-harbour':victoria}
 
 export function bindPoster(thumb,img,key){
   img.src=posters[key]

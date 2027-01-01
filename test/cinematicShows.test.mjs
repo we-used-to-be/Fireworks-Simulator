@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {festivals} from '../src/festivals.js'
-import {createDirector,score,MAX_LIVE} from '../src/director.js'
+import {createDirector,score} from '../src/director.js'
 import {flightTime,shellProfiles} from '../src/profiles.js'
 import {readScore} from '../src/scoreJson.js'
 import {availableScenes} from '../src/format.js'
@@ -24,9 +24,9 @@ test('three distinct cinematic shows retain exact loop lengths and serializable 
     const actual=score(p.cues)
     assert.equal(Math.round(actual.period*100),period*100)
     assert.equal(actual.conflict,-1)
-    assert.ok(actual.peak<=MAX_LIVE)
+    assert.ok(actual.peak<=30)
     assert.ok(p.cues.every(c=>c.color&&c.gap>=0&&c.gap<=15&&shellProfiles[c.kind]))
-    assert.ok(new Set(p.cues.map(c=>c.kind)).size>=4)
+    assert.ok(new Set(p.cues.map(c=>c.kind)).size>=15)
   }
 })
 
@@ -35,6 +35,7 @@ test('all cinematic shows have matching audible event counts and a clean two-sec
     const p=festivals.find(p=>p.id===id)
     assert.ok(p,id)
     const {period,rows,peak}=score(p.cues),d=createDirector(123)
+    d.setLiveLimit(32,0)
     assert.ok(d.play('score',p.cues))
     assert.equal(d.active(period-2+.001).length,0)
     assert.equal(d.active(period-.001).length,0)
@@ -51,9 +52,9 @@ test('all cinematic shows have matching audible event counts and a clean two-sec
 test('cinematic density tiers differ and the two larger finales have aerial and shore layers',()=>{
   const byId=id=>score(festivals.find(p=>p.id===id).cues)
   const gentle=byId('starlight'),middle=byId('aurora'),grand=byId('mountain-song')
-  assert.ok(gentle.peak>=7&&gentle.peak<=11)
-  assert.ok(middle.peak>=12&&middle.peak<grand.peak)
-  assert.ok(grand.peak>=16&&grand.peak<=MAX_LIVE)
+  assert.ok(gentle.peak>=22&&gentle.peak<=25)
+  assert.ok(middle.peak>=25&&middle.peak<=28&&middle.peak>gentle.peak&&middle.peak<grand.peak)
+  assert.ok(grand.peak>=27&&grand.peak<=30)
   for(const s of [middle,grand]){
     const finale=s.rows.filter(r=>r.at+flightTime(r.kind)>=s.period-11)
     assert.ok(finale.some(r=>!shellProfiles[r.kind].low&&r.y<=.28))

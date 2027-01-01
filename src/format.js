@@ -1,7 +1,11 @@
 // Shared, declarative v1 format. Never pass user objects directly to rendering code.
 import {builtInSceneIds,maxImportedScenes,sceneAliases} from './sceneCatalog.js'
 export const VERSION=1
+// Keep the online scheduler and safe default independent of authoring.
 export const MAX_LIVE=18, MAX_CUES=480
+export const LIVE_OPTIONS=['18','32','48','64','128']
+export const liveLimit=value=>LIVE_OPTIONS.includes(String(value))?Number(value):MAX_LIVE
+export const liveLabel=value=>liveLimit(value)+' 枚'
 export const availableScenes=places=>Array.from(places.values()).filter(place=>!Object.hasOwn(sceneAliases,place.id))
 // V1 retirement map: old saved cues and inherited shapes retain the same slots.
 const retiredFlowers=new Map([['twinkle','peony'],['lotus','goldwillow'],['vortex','doublepeony'],['jellyfish','silverrain']])
@@ -68,18 +72,12 @@ export function scoreSpec(v,slots,scenes,p='scores'){
   }
   if(v.scene!==undefined)requireField(scenes.has(v.scene),p+'.scene','找不到场景 ID')
   requireField(Array.isArray(v.cues)&&v.cues.length>0&&v.cues.length<=MAX_CUES,p+'.cues','请编排 1–'+MAX_CUES+' 枚')
-  let at=0
-  let ends=[]
   const cues=v.cues.map((c,i)=>{
     const key=p+'.cues['+i+']'
     fields(c,key,['kind','x','y','gap','power','trail','color'])
     const kind=currentKind(c.kind)
     requireField(slots.has(kind),key+'.kind','找不到花型 ID')
     const gap=number(c.gap,key+'.gap',0,15)
-    at=Math.round((at+gap)*100)/100
-    ends=ends.filter(t=>t>at+1e-6)
-    requireField(ends.length<MAX_LIVE,key+'.gap','超过同时 '+MAX_LIVE+' 枚，请增加间隔')
-    ends.push(at+slots.get(kind))
     return {kind,x:number(c.x,key+'.x',.09,.91),y:number(c.y,key+'.y',.16,.48),gap,...styling(c,key)}
   })
   return {...item,scene:v.scene,cues}

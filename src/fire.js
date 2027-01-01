@@ -6,7 +6,7 @@ import {random, SHOW} from './show.js'
 // The prior slot limits are part of the v1 score format. Fade the new
 // longer visual trails before the scheduled slot expires, even with custom
 // maximum-length trails, rather than removing still-bright particles.
-const naturalFades=['goldwillow','doublepeony','silverrain','jellyrise','supernova'].map(kind=>{
+const naturalFades=['goldwillow','doublepeony','silverrain','jellyrise','supernova','goldcluster'].map(kind=>{
   const end=burnAge(lifetime(kind)-flightTime(kind))
   return `if(style==FX_${kind})flux*=1.-smoothstep(${(end-.45).toFixed(5)},${end.toFixed(5)},sec);`
 }).join('\n')
@@ -21,6 +21,8 @@ uniform float eye, spread, phase, exposure;
 attribute vec4 velocity,fuel,grain;
 attribute float mirror;
 attribute vec3 origin;
+attribute float particleRank;
+uniform float particleCutoff,particleFeather;
 uniform float tailLength,softLight,drift,variation;
 uniform bool customTint,detail,liRiver;
 uniform int style;
@@ -69,7 +71,7 @@ vec3 trajectory(float t){
   else if(style!=FX_cascade&&style!=FX_fan&&style!=FX_cross)delta.xz=rotation*delta.xz;
   float fallScale=style==FX_goldwillow?1.65:style==FX_silverrain?1.43:1.;
   float carry=t-f;
-  if((style==FX_mille||style==FX_cross||style==FX_supernova)&&fuel.y>.5)
+  if((style==FX_mille||style==FX_cross||style==FX_supernova||style==FX_goldcluster)&&fuel.y>.5)
     carry+=fuel.y-(1.-exp(-.74*fuel.y))/.74;
   return centre + (delta + vec3(0.,-${SHOW.gravity}/k*fallScale*(t-f),0.))*spread
     +vec3(${SHOW.wind}*drift*carry,0.,0.);
@@ -141,6 +143,23 @@ void main(){
         sparkle=(.64+1.14*pow(pulse,4.))*(1.+.54*(1.-smoothstep(.02,.26,age)));
       }
     }
+    if(style==FX_goldcluster){
+      if(layer<.5){
+        dye=pigment;
+        // Bright opener, then a controlled handoff to the independent blooms.
+        brightness*=1.48*(1.+.45*(1.-smoothstep(.08,.52,age)));
+        dim=1.-smoothstep(.67,1.,life);
+      }else{
+        dye=mix(pigment,accent,layer>1.5?.68:.24);
+        // Two broad, independently offset glints per bouquet. Avoid a
+        // strobing screen-wide pulse; keep their petals visible between peaks.
+        float shift=seed*.16;
+        float first=smoothstep(.06,.21,age-shift)*(1.-smoothstep(.24,.57,age-shift));
+        float second=smoothstep(.69,.92,age-shift)*(1.-smoothstep(1.02,1.37,age-shift));
+        sparkle=.92+1.27*first+.92*second;
+        brightness*=layer>1.5?2.85:1.62;
+      }
+    }
     if(style==FX_goldwillow)brightness*=.69+.40*grain.x;
     if(style==FX_silverrain){
       // Asynchronous irregular glints rather than synchronized flashes.
@@ -167,6 +186,7 @@ void main(){
       if(style==FX_silverrain)width*=.68+.36*grain.y;
       if(style==FX_jellyrise)width*=layer>1.5?1.19:layer>.5?.77:.62;
       if(style==FX_supernova)width*=layer>.5?.91:1.28;
+      if(style==FX_goldcluster)width*=layer>1.5?1.28:layer>.5?1.25:1.36;
       flux=mix(warm,ember,smoothstep(.55,1.,life))*brightness*dim*sparkle*4.3;
       if(style==FX_goldwillow)flux*=.86;
       if(style==FX_silverrain)flux*=.8;
@@ -191,6 +211,10 @@ void main(){
         if(layer>.5){tail=min(.054,tail*.055);tailSteps=1.;}
         else tailSteps=9.;
       }
+      if(style==FX_goldcluster){
+        tail=min(layer>.5?.44:.62,tail*(layer>.5?.92:1.02));
+        tailSteps=layer>.5?2.:6.;
+      }
       float stepT=tail/tailSteps;
       float off=(index-1.)*stepT;
       if(off>=age||off>=tail)return;
@@ -213,7 +237,11 @@ void main(){
       if(style==FX_jellyrise)flux*=1.46;
       if(style==FX_supernova&&layer<.5)flux*=2.15;
       if(style==FX_silverrain)flux*=.89;
-      if(layer>.5)flux*=.38;
+      if(style==FX_goldcluster){
+        width*=layer>.5?1.55:1.35;
+        flux*=layer>.5?2.9:1.76;
+      }
+      if(layer>.5)flux*=style==FX_goldcluster?.66:.38;
     }else{
       float j=index-25.;
       float r=hash(j*12.76+seed*57.);
@@ -249,6 +277,7 @@ void main(){
   if(fuel.w>=0.)flux*=mix(.14,1.,smoothstep(0.,.33,age));
   if(mirror<0.)flux*=.78;
   flux*=smoothstep(.12,2.4,a.y)*exposure;
+  if(particleFeather>0.)flux*=clamp((particleCutoff+particleFeather-particleRank)/particleFeather,0.,1.);
   gl_Position=vec4(xy*2./size-1.,0.,1.);
 }
 `
@@ -281,6 +310,7 @@ function swarm(stars,segments,uniforms,parts){
     geom.setAttribute(key,new T.InstancedBufferAttribute(new Float32Array(stars.flatMap(s=>s[key])),4))
   }
   geom.setAttribute('origin',new T.InstancedBufferAttribute(new Float32Array(stars.flatMap(s=>s.origin??[s.offset??0,0,0])),3))
+  geom.setAttribute('particleRank',new T.InstancedBufferAttribute(new Float32Array(stars.length),1))
   geom.instanceCount=stars.length
   const mat=new T.ShaderMaterial({
     uniforms, vertexShader:vertex,fragmentShader:fragment,
@@ -296,7 +326,8 @@ const naturalParts={
   doublepeony:[...Array.from({length:7},(_,i)=>i),25,30,35],
   silverrain:[...Array.from({length:13},(_,i)=>i),25,29,33,37],
   jellyrise:[0,1,2,3,4,5,6,7,8,25,30,35],
-  supernova:[0,1,2,3,4,5,6,7,8,9,25,30,35]
+  supernova:[0,1,2,3,4,5,6,7,8,9,25,30,35],
+  goldcluster:[0,1,2,3,4,5,6]
 }
 
 export function fireworks(uniforms,profile){
@@ -319,7 +350,8 @@ export function fireworks(uniforms,profile){
   comet.push({velocity:[0,0,0,0],fuel:[0,0,0,-2],grain:[0,0,0,0]})
   // The fine points need only a head and one short trail segment. Keep the
   // longer carrier geometry off those 1,536 instances.
-  const secondary=profile.shape==='supernova'?swarm(stars.filter(s=>s.origin),2,uniforms):null
+  const secondary=profile.shape==='supernova'||profile.shape==='goldcluster'
+    ?swarm(stars.filter(s=>s.origin),profile.shape==='goldcluster'?3:2,uniforms):null
   const primary=secondary?stars.filter(s=>!s.origin):stars
   const count=parts?.length??((profile.digit!==undefined||['peony','ring','saturn','heart','mille'].includes(profile.shape))?6:41)
   return {flower:swarm(primary,count,uniforms,parts),comet:swarm(comet,1,uniforms),secondary}

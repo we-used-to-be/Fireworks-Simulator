@@ -8,12 +8,12 @@ const parse=data=>parsePack(data,{shapes,profiles:shellProfiles,places:new Map([
 test('all tutorials use the same contract as builtins',()=>{
   for(const name of ['01-场景','02-花型','03-编排','04-风过星野'])assert.ok(parse(pack(name)).version===1)
 })
-test('imports fill all live slots and report the first excess cue',()=>{
+test('imports preserve overlapping scores beyond the default playback limit',()=>{
   const cues=Array(MAX_LIVE).fill({kind:'peony',x:.5,y:.3,gap:0})
   const data={version:1,credit:'test',scores:[{id:'burst',name:'齐放',cues}]}
   assert.equal(parse(data).scores[0].cues.length,MAX_LIVE)
   cues.push(cues[0])
-  assert.throws(()=>parse(data),/cues\[18\].gap.*18 枚/)
+  assert.equal(parse(data).scores[0].cues.length,MAX_LIVE+1)
   cues[MAX_LIVE]={...cues[0],gap:7}
   assert.equal(parse(data).scores[0].cues.length,MAX_LIVE+1)
 })

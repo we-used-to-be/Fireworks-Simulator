@@ -64,11 +64,14 @@ test('a score protects its upcoming slots and loops, with manual inserts kept se
   assert.equal(d.sounds(period+10,2*period).length,0)
 })
 test('gap validation uses a sliding live window, not the total show size',()=>{
-  assert.equal(score([...volley,cue(.5,.3,0)]).conflict,MAX_LIVE)
+  assert.equal(score([...volley,cue(.5,.3,0)],MAX_LIVE).conflict,MAX_LIVE)
+  assert.equal(score([...volley,cue(.5,.3,0)]).conflict,-1)
   assert.equal(score([...volley,cue(.5,.3,9.5)]).conflict,-1)
   const d=createDirector()
-  assert.equal(d.play('score',[...volley,...fan]),false)
-  assert.equal(d.mode,'auto')
+  assert.equal(d.play('score',[...volley,...fan]),true)
+  assert.equal(d.mode,'score')
+  assert.equal(d.active(0).length,MAX_LIVE)
+  assert.equal(d.cues().length,MAX_LIVE+fan.length)
 })
 test('simultaneous sound direction and attenuation share the scheduled positions',()=>{
   const d=createDirector();d.play('score',fan)

@@ -30,7 +30,7 @@ test('the new shells append stable styles without taking the retired jellyfish I
   }
   const salvo=Array.from({length:MAX_LIVE},(_,i)=>cue(.5,.3,0,kinds[i%2]))
   assert.equal(score(salvo).conflict,-1)
-  assert.equal(score([...salvo,salvo[0]]).conflict,MAX_LIVE)
+  assert.equal(score([...salvo,salvo[0]],MAX_LIVE).conflict,MAX_LIVE)
 })
 
 test('one water launch releases thirteen separately ascending miniature blooms',()=>{

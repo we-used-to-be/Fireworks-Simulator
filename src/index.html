@@ -228,6 +228,8 @@ small{display:block;font-size:12px;color:#a2b5cc}
 <span class="local-setting-label" id="tempoLabel">自动节奏</span><div class="local-setting-field"><select class="local-source-select" tabindex="-1" aria-hidden="true" id="tempo"><option value="calm">舒缓</option><option value="quiet">安静</option><option value="classic">经典 · 单花</option></select><button type="button" id="tempoPicker" class="local-setting-picker" aria-labelledby="tempoLabel tempoText" aria-haspopup="listbox" aria-expanded="false" aria-controls="tempoMenu"><span id="tempoText"></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button><div id="tempoMenu" class="local-picker-menu" popover role="listbox" aria-labelledby="tempoLabel"></div></div>
 <span class="local-setting-label" id="qualityLabel">画质</span><div class="local-setting-field"><select class="local-source-select" tabindex="-1" aria-hidden="true" id="quality" aria-describedby="resolution"><option value="auto">自动调节</option><option value="ultra">极清 · 2×</option><option value="high">高清 · 1.5×</option><option value="fine">精细</option><option value="light">轻量</option><option value="eco">省电 · 30 帧</option></select><button type="button" id="qualityPicker" class="local-setting-picker" aria-labelledby="qualityLabel qualityText" aria-describedby="resolution" aria-haspopup="listbox" aria-expanded="false" aria-controls="qualityMenu"><span id="qualityText"></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button><div id="qualityMenu" class="local-picker-menu" popover role="listbox" aria-labelledby="qualityLabel"></div></div>
 <small id="resolution"></small>
+<span class="local-setting-label" id="liveCapacityLabel">同时燃放上限</span><div class="local-setting-field"><select class="local-source-select" tabindex="-1" aria-hidden="true" id="liveCapacity"><option value="18">18 枚 · 兼容</option><option value="32">32 枚</option><option value="48">48 枚</option><option value="64">64 枚</option><option value="128">128 枚 · 高性能设备</option></select><button type="button" id="liveCapacityPicker" class="local-setting-picker" aria-labelledby="liveCapacityLabel liveCapacityText" aria-haspopup="listbox" aria-expanded="false" aria-controls="liveCapacityMenu"><span id="liveCapacityText"></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button><div id="liveCapacityMenu" class="local-picker-menu" popover role="listbox" aria-labelledby="liveCapacityLabel"></div></div>
+<small>只影响播放，不限制烟花秀创作。高档位可能降低帧率。</small>
 </section>
 <section class="local-settings-grid local-settings-section" aria-label="声音">
 <label for="master">总音量</label><div class="local-volume"><input type="range" id="master" value="72"><output id="masterValue" for="master">72%</output></div>
@@ -303,7 +305,7 @@ small{display:block;font-size:12px;color:#a2b5cc}
 <section class="guide-section">
   <h2>基础操作</h2>
   <ul>
-    <li>点击天空燃放，长按蓄力，拖动可沿途燃放；最多同时 <span id="liveLimit"></span> 枚。</li>
+    <li>点击天空燃放，长按蓄力，拖动可沿途燃放；当前同时燃放上限：<span id="liveLimit"></span>。可在设置中调节。</li>
     <li>花谱可选择花型、队形、规模、拖尾和配色，也可试放单枚烟花。</li>
     <li>每枚烟花的色彩、烟雾和消散时间会略有变化。</li>
   </ul>

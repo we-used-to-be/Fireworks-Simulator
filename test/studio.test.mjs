@@ -28,7 +28,7 @@ test('unsafe group operations fail atomically and retain the v1 limits',()=>{
   assert.throws(()=>relocate(rows,group,-.01),/升空/)
   assert.throws(()=>relocate(rows,group,25),/15/)
   assert.throws(()=>insertGroup(rows,Array(MAX_CUES).fill(rows[0]),4),/480/)
-  assert.throws(()=>insertGroup(rows,Array(MAX_LIVE).fill(rows[0]),4),/18/)
+  assert.equal(insertGroup(rows,Array(MAX_LIVE).fill(rows[0]),4).rows.length,MAX_LIVE+rows.length)
   assert.equal(rows.length,3)
 })
 test('bounded undo and redo copy data, truncating only the abandoned branch',()=>{

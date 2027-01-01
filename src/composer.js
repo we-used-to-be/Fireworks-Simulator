@@ -1,8 +1,9 @@
-import {cue,aim,score,placement,MAX_CUES,MAX_LIVE,DRAFT_KEY,decodeDraft} from './director.js'
+import {cue,aim,score,placement,MAX_CUES,selectScoreRows,scheduledAlive,scheduledFade,DRAFT_KEY,decodeDraft} from './director.js'
 import {shellProfiles,lifetime,flightTime} from './profiles.js'
 import {trio,lakeside} from './programs.js'
 import {bindScoreHub} from './scoreHub.js'
 import {duration} from './scoreJson.js'
+import {liveLimit,liveLabel} from './format.js'
 import {places} from './content.js'
 import {history,relocate,mirrorGroup,extractGroup,insertGroup,removeGroup,timePoints} from './arrange.js'
 import {studioStore,portable} from './studioStore.js'
@@ -57,7 +58,7 @@ export function createComposer(onOpen,onClose,currentPlace,preparePlace,{applyPr
     if(Number.isFinite(value)&&value>=0&&value<=15)lastGap=value
   }catch{}
   const tabs=$('workspaces'),drafts=[{key:'draft:local',name:'我的烟花秀',rows,selected,saveState,lastGap,scene:places.has(stored?.scene)?stored.scene:undefined,deleted:stored?.deleted===true}]
-  let active=0,plan=[],originalPlace,closing=null,serial=workspace.serial
+  let active=0,plan=[],previewPlan,previewLimit,previewRows,originalPlace,closing=null,serial=workspace.serial
   // The card and the editor must use one current set of rows. Leave the
   // stored snapshot untouched until an edit is successfully persisted.
   for(const {cues,...draft} of workspace.drafts)drafts.push({...draft,rows:cues.map(row=>({...row})),
@@ -259,12 +260,13 @@ export function createComposer(onOpen,onClose,currentPlace,preparePlace,{applyPr
   }
   function summary(){
     const result=score(rows),{conflict}=result
+    const capacity=$('liveCapacity').value,limited=result.peak>liveLimit(capacity)
     plan=result.rows
     $('saved').textContent=(rows.length?rows.length+' 枚 · '+duration(result.period)+' · ':'')+saveState
     $('exportJson').disabled=$('playScore').disabled=conflict>=0||!rows.length
-    $('editTip').classList.toggle('warn',conflict>=0)
-    $('editTip').textContent=conflict>=0?
-      '第 '+(conflict+1)+' 枚超出同时 '+MAX_LIVE+' 枚的上限，请增大间隔。占用时间随花型变化。':
+    $('editTip').classList.toggle('warn',limited)
+    $('editTip').textContent=limited?
+      '预计峰值 '+result.peak+' 枚；当前播放上限 '+liveLabel(capacity)+'，超出的部分将省略，不影响编排保存。':
       rows.length?'点天空追加，拖动编号调整位置':'点天空放置第一枚，或从示例开始'
     return {plan,conflict}
   }
@@ -523,8 +525,13 @@ export function createComposer(onOpen,onClose,currentPlace,preparePlace,{applyPr
     preview(){
       if(previewAt===null)return {t:0,shots:[]}
       const t=previewAt
-      const shots=plan.filter(p=>p.at<=t&&t<p.at+lifetime(p.kind)).slice(0,MAX_LIVE)
-        .map(p=>({...p,...placement(p,16/9),planned:true,age:t-p.at-flightTime(p.kind)}))
+      const limit=liveLimit($('liveCapacity').value)
+      if(previewPlan!==plan||previewLimit!==limit){
+        previewPlan=plan;previewLimit=limit;previewRows=selectScoreRows(plan,limit)
+      }
+      const shots=previewRows.filter(p=>scheduledAlive(p,t))
+        .map(p=>({...p,...placement(p,16/9),planned:true,age:t-p.at-flightTime(p.kind),
+          ...(p.retireAt===undefined?{}:{fade:scheduledFade(p,t)})}))
       return {t,shots}
     },
     setMusic(pulse,message){

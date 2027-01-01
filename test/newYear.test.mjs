@@ -37,18 +37,21 @@ test('new year preset has two isolated and readable four-digit tableaux and a 60
   const {rows,period,peak,conflict}=score(preset.cues)
   assert.equal(period,60)
   assert.equal(conflict,-1)
-  assert.ok(peak<=MAX_LIVE)
+  assert.ok(peak>=24&&peak<=30)
   const digits=rows.filter(r=>/^digit[0-9]$/.test(r.kind))
   assert.deepEqual(digits.map(r=>r.kind.slice(-1)),Array.from('20262027'))
   assert.ok(digits.slice(0,4).every(r=>r.at===digits[0].at))
   assert.ok(digits.slice(4).every(r=>r.at===digits[4].at))
   assert.ok(digits[4].at-digits[0].at>=9.5)
+  for(const limit of [MAX_LIVE,32]){
   const director=createDirector()
+  director.setLiveLimit(limit,0)
   assert.ok(director.play('score',preset.cues))
   for(const offset of [0,4]){
     const t=digits[offset].at+flightTime(digits[offset].kind)+2
     const on=director.active(t).filter(r=>r.age>=0)
     assert.equal(on.length,4)
     assert.deepEqual(on.map(r=>r.kind),digits.slice(offset,offset+4).map(r=>r.kind))
+  }
   }
 })

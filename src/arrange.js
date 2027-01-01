@@ -1,4 +1,4 @@
-import {score,MAX_CUES,MAX_LIVE} from './director.js'
+import {MAX_CUES} from './director.js'
 import {flightTime} from './profiles.js'
 
 // Integer hundredths match the v1 director. All editing uses visible bloom
@@ -24,7 +24,6 @@ function pack(points){
     previous=at
     return {...cue,gap}
   })
-  if(score(rows).conflict>=0)throw Error('同一时间超过 '+MAX_LIVE+' 枚，请让花阵错开')
   return {rows,selection}
 }
 export function relocate(cues,ids,offset,copy=false){

@@ -22,12 +22,12 @@ test('new visual motifs are registered, deterministic, bounded and distinct',()=
     assert.ok(timbre[kind].every(Number.isFinite))
   }
 })
-test('new visual motifs use original score schema and keep the 18-active cap',()=>{
+test('new visual motifs use original score schema and keep the default runtime cap',()=>{
   const cues=Array.from({length:MAX_LIVE},(_,i)=>cue(.1+(i%9)*.1,.19+Math.floor(i/9)*.15,0,kinds[i%3]))
   const s=score(cues)
   assert.equal(s.peak,MAX_LIVE)
   assert.equal(s.conflict,-1)
-  assert.ok(score([...cues,cue(.5,.2,0,kinds[0])]).conflict>=0)
+  assert.ok(score([...cues,cue(.5,.2,0,kinds[0])],MAX_LIVE).conflict>=0)
   const d=createDirector()
   assert.ok(d.play('score',cues))
   assert.deepEqual(d.active(4).map(s=>s.kind),cues.map(s=>s.kind))

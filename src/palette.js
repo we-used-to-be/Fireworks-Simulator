@@ -11,7 +11,7 @@ export function openPalette(reduced){
   const chosen=current?.digit!==undefined&&current.id===current.shape?current:shellProfiles.digit2
   const profiles=Object.values(shellProfiles).filter(p=>p.digit===undefined||p.id!==p.shape)
   // Keep the two new effects in the first rows on phones as well as desktop.
-  for(const id of ['supernova','jellyrise']){
+  for(const id of ['supernova','jellyrise','goldcluster']){
     const [p]=profiles.splice(profiles.findIndex(p=>p.id===id),1)
     profiles.splice(3,0,p)
   }
@@ -21,6 +21,7 @@ export function openPalette(reduced){
     const button=document.createElement('button'),canvas=document.createElement('canvas')
     if(profile.shape==='jellyrise')button.title='从湖面先后升起 13 朵小烟花'
     if(profile.shape==='supernova')button.title='主爆后 1.34 秒，万千亮点二次绽开'
+    if(profile.shape==='goldcluster')button.title='亮金放射尾迹，独立小金菊簇逐次绽放'
     canvas.width=156;canvas.height=120
     canvas.setAttribute('aria-hidden','true')
     const ctx=canvas.getContext('2d')
@@ -48,15 +49,15 @@ export function openPalette(reduced){
       group.append(button,select);grid.append(group)
     }else grid.append(button)
     return time=>{
-      const rising=profile.shape==='jellyrise',nova=profile.shape==='supernova'
-      const natural=rising||nova||['goldwillow','doublepeony','silverrain'].includes(profile.shape)
-      const opacity=natural?.46:stars.length>350?.44:.78
+      const rising=profile.shape==='jellyrise',nova=profile.shape==='supernova',cluster=profile.shape==='goldcluster'
+      const natural=rising||nova||cluster||['goldwillow','doublepeony','silverrain'].includes(profile.shape)
+      const opacity=cluster?.70:natural?.46:stars.length>350?.44:.78
       const shown=natural?naturalPreviewAge(time,profile.shape):time
       const color='rgb('+profile.tint.map(v=>Math.round(255*Math.sqrt(v))).join(',')+')'
       ctx.clearRect(0,0,156,120)
       ctx.globalCompositeOperation='lighter'
       ctx.strokeStyle=color
-      ctx.lineWidth=natural?1.05:1.6
+      ctx.lineWidth=cluster?1.50:natural?1.05:1.6
       for(const {velocity:[vx,vy,,k],fuel:[life,lag,tone,layer],grain:[spin,,,seed],offset=0,origin} of stars){
         const age=shown-lag
         if(age<=0||age>life)continue
@@ -69,7 +70,7 @@ export function openPalette(reduced){
             x=vx*f+open*(origin[0]*Math.cos(turn)-origin[2]*Math.sin(turn)+Math.sin(turn*1.34)*(1.42+.76*t))
             y=vy*f+open*(origin[1]+.27*(origin[0]*Math.sin(turn)+origin[2]*Math.cos(turn)))
           }
-          const scale=rising?1.3:nova?.65:natural?.86:1.15
+          const scale=rising?1.3:nova||cluster?.65:natural?.86:1.15
           const fallScale=profile.shape==='goldwillow'?1.65:profile.shape==='silverrain'?1.43:1
           return [78+scale*x,
             (profile.shape==='cascade'?20:profile.low?108:57)-scale*(y-9.81*fallScale*(t-f)/k)]
@@ -85,6 +86,11 @@ export function openPalette(reduced){
           ctx.strokeStyle=layer&&profile.id===profile.shape?'#d6edff':color
           ctx.globalAlpha*=layer?.74:1.7
         }
+        if(cluster&&layer){
+          const shift=seed*.16,t=age-shift
+          ctx.globalAlpha*=.82+.18*Math.max(0,1-Math.abs(t-.25)*3,1-Math.abs(t-.99)*3)
+          ctx.strokeStyle=profile.id==='goldcluster'?'#ffe6a4':color
+        }
         if(!(nova&&layer)&&!(rising&&layer===1)){
           ctx.beginPath()
           ctx.moveTo(...pos(Math.max(0,age-profile.tail*.55)))
@@ -93,7 +99,7 @@ export function openPalette(reduced){
         }
         ctx.fillStyle=ctx.strokeStyle
         const [x,y]=pos(age)
-        const dot=nova&&layer?1.15:natural?1.35:2
+        const dot=nova&&layer?1.15:cluster&&layer?1.8:natural?1.35:2
         ctx.fillRect(x,y,dot,dot)
       }
     }

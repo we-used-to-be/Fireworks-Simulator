@@ -11,7 +11,8 @@ export const timbre={
   brocade:[.27,.14,2.17,.73,2.62],
   ...Object.fromEntries(Array.from({length:10},(_,digit)=>['digit'+digit,[.68,.21,.95,.28,1.12]])),
   goldwillow:[.41,.11,1.55,.42,1.65],doublepeony:[.77,.23,.82,.26,1.3],silverrain:[.69,.12,1.19,.44,1.75],
-  jellyrise:[.66,.09,.35,.12,.33],supernova:[.39,.22,1.69,1.42,1.87]
+  jellyrise:[.66,.09,.35,.12,.33],supernova:[.39,.22,1.69,1.42,1.87],
+  goldcluster:[.73,.14,.64,.88,1.48]
 }
 // Early reflections (delay, gain, pan) and diffuse return level.
 export const echoes={
@@ -83,7 +84,7 @@ const ornamentTextures={
   goldwillow:[1.32,390,1530,419],
   doublepeony:[.65,820,2150,193],
   silverrain:[.88,950,2870,271],
-  jellyrise:[.37,880,2600,521],supernova:[1.4,630,2740,684]
+  jellyrise:[.37,880,2600,521],supernova:[1.4,630,2740,684],goldcluster:[1.08,1050,2830,713]
 }
 export function ornamentSparkSample(sampleRate,shape){
   if(!Object.hasOwn(ornamentTextures,shape))return null

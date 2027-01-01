@@ -6,7 +6,7 @@ import {duration,promptFor,readScore,SCORE_BYTES} from './scoreJson.js'
 import {score} from './director.js'
 import {shellProfiles} from './profiles.js'
 import {places} from './content.js'
-import {availableScenes} from './format.js'
+import {availableScenes,liveLimit,liveLabel} from './format.js'
 import {firstHint} from './viewerHints.js'
 import {horizontalWheelTarget} from './wheelScroll.js'
 
@@ -244,7 +244,7 @@ export function bindScoreHub(current,{currentScene,draftList,editDraft,newDraft,
   apply.onclick=()=>start(available(),false)
   $('promptLength').onchange=resetCopy
   $('copyPrompt').onclick=async()=>{
-    const text=promptFor(places,currentScene(),$('promptLength').value)
+    const text=promptFor(places,currentScene(),$('promptLength').value,$('liveCapacity').value)
     try{
       await navigator.clipboard.writeText(text)
       manual.hidden=true
@@ -268,7 +268,7 @@ export function bindScoreHub(current,{currentScene,draftList,editDraft,newDraft,
       const p=readScore(box.value,places)
       const info=score(p.cues)
       validated=p
-      state([p.name,p.scene?places.get(p.scene).name:'当前湖岸',duration(info.period),p.cues.length+' 枚','峰值 '+info.peak+' 枚'].join(' · '))
+      state([p.name,p.scene?places.get(p.scene).name:'当前湖岸',duration(info.period),p.cues.length+' 枚','峰值 '+info.peak+' 枚',...(info.peak>liveLimit($('liveCapacity').value)?['当前上限 '+liveLabel($('liveCapacity').value)+'，播放时优先后续波次并缩减余烬或省略部分超额烟花']:[])].join(' · '))
     }catch(e){state(e.message,true)}
   }
   box.oninput=validate
